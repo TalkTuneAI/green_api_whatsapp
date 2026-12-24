@@ -3697,8 +3697,6 @@ paths:
                       type: string
                     name:
                       type: string
-                    contactName:
-                      type: string
                     type:
                       type: string
                     unreadCount:
@@ -3706,7 +3704,6 @@ paths:
                   required:
                   - id
                   - name
-                  - contactName
                   - type
                   - unreadCount
               example: "[\n    {\n        \"archive\": false,\n        \"id\": \"79876543210@c.us\",\n        \"ephemeralExpiration\": 0,\n        \"ephemeralSettingTimestamp\": 0,\n        \"name\": \"\

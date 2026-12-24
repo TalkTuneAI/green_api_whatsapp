@@ -7993,10 +7993,6 @@ func (s *WaInstanceIdInstanceGetChatsApiTokenInstanceGetOKItem) encodeFields(e *
 		e.Str(s.Name)
 	}
 	{
-		e.FieldStart("contactName")
-		e.Str(s.ContactName)
-	}
-	{
 		e.FieldStart("type")
 		e.Str(s.Type)
 	}
@@ -8006,12 +8002,11 @@ func (s *WaInstanceIdInstanceGetChatsApiTokenInstanceGetOKItem) encodeFields(e *
 	}
 }
 
-var jsonFieldsNameOfWaInstanceIdInstanceGetChatsApiTokenInstanceGetOKItem = [5]string{
+var jsonFieldsNameOfWaInstanceIdInstanceGetChatsApiTokenInstanceGetOKItem = [4]string{
 	0: "id",
 	1: "name",
-	2: "contactName",
-	3: "type",
-	4: "unreadCount",
+	2: "type",
+	3: "unreadCount",
 }
 
 // Decode decodes WaInstanceIdInstanceGetChatsApiTokenInstanceGetOKItem from json.
@@ -8047,20 +8042,8 @@ func (s *WaInstanceIdInstanceGetChatsApiTokenInstanceGetOKItem) Decode(d *jx.Dec
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"name\"")
 			}
-		case "contactName":
-			requiredBitSet[0] |= 1 << 2
-			if err := func() error {
-				v, err := d.Str()
-				s.ContactName = string(v)
-				if err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return errors.Wrap(err, "decode field \"contactName\"")
-			}
 		case "type":
-			requiredBitSet[0] |= 1 << 3
+			requiredBitSet[0] |= 1 << 2
 			if err := func() error {
 				v, err := d.Str()
 				s.Type = string(v)
@@ -8072,7 +8055,7 @@ func (s *WaInstanceIdInstanceGetChatsApiTokenInstanceGetOKItem) Decode(d *jx.Dec
 				return errors.Wrap(err, "decode field \"type\"")
 			}
 		case "unreadCount":
-			requiredBitSet[0] |= 1 << 4
+			requiredBitSet[0] |= 1 << 3
 			if err := func() error {
 				v, err := d.Float64()
 				s.UnreadCount = float64(v)
@@ -8093,7 +8076,7 @@ func (s *WaInstanceIdInstanceGetChatsApiTokenInstanceGetOKItem) Decode(d *jx.Dec
 	// Validate required fields.
 	var failures []validate.FieldError
 	for i, mask := range [1]uint8{
-		0b00011111,
+		0b00001111,
 	} {
 		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
 			// Mask only required fields and check equality to mask using XOR.

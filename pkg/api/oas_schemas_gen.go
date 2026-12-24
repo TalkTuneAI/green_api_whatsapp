@@ -4817,7 +4817,6 @@ func (s *WaInstanceIdInstanceGetChatHistoryApiTokenInstancePostReq) SetCount(val
 type WaInstanceIdInstanceGetChatsApiTokenInstanceGetOKItem struct {
 	ID          string  `json:"id"`
 	Name        string  `json:"name"`
-	ContactName string  `json:"contactName"`
 	Type        string  `json:"type"`
 	UnreadCount float64 `json:"unreadCount"`
 }
@@ -4830,11 +4829,6 @@ func (s *WaInstanceIdInstanceGetChatsApiTokenInstanceGetOKItem) GetID() string {
 // GetName returns the value of Name.
 func (s *WaInstanceIdInstanceGetChatsApiTokenInstanceGetOKItem) GetName() string {
 	return s.Name
-}
-
-// GetContactName returns the value of ContactName.
-func (s *WaInstanceIdInstanceGetChatsApiTokenInstanceGetOKItem) GetContactName() string {
-	return s.ContactName
 }
 
 // GetType returns the value of Type.
@@ -4855,11 +4849,6 @@ func (s *WaInstanceIdInstanceGetChatsApiTokenInstanceGetOKItem) SetID(val string
 // SetName sets the value of Name.
 func (s *WaInstanceIdInstanceGetChatsApiTokenInstanceGetOKItem) SetName(val string) {
 	s.Name = val
-}
-
-// SetContactName sets the value of ContactName.
-func (s *WaInstanceIdInstanceGetChatsApiTokenInstanceGetOKItem) SetContactName(val string) {
-	s.ContactName = val
 }
 
 // SetType sets the value of Type.
