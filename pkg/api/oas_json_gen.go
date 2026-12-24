@@ -10823,9 +10823,8 @@ func (s *WaInstanceIdInstanceGetContactInfoApiTokenInstancePostOK) encodeFields(
 		e.Int(s.MessageExpiration)
 	}
 	{
-		_ = s.MuteExpiration
 		e.FieldStart("muteExpiration")
-		e.Null()
+		e.Int(s.MuteExpiration)
 	}
 	{
 		e.FieldStart("isBusiness")
@@ -11030,7 +11029,9 @@ func (s *WaInstanceIdInstanceGetContactInfoApiTokenInstancePostOK) Decode(d *jx.
 		case "muteExpiration":
 			requiredBitSet[1] |= 1 << 5
 			if err := func() error {
-				if err := d.Null(); err != nil {
+				v, err := d.Int()
+				s.MuteExpiration = int(v)
+				if err != nil {
 					return err
 				}
 				return nil

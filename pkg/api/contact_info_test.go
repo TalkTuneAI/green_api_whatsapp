@@ -14,7 +14,7 @@ func TestGetContactInfoWithEmptyAvatar(t *testing.T) {
 	const responseBody = `{"avatar":"","name":"Иван","contactName":"Иван","email":"","category":"",` +
 		`"description":"","products":[],"chatId":"273555208052811@lid","lastSeen":null,` +
 		`"isArchive":false,"isDisappearing":false,"isMute":false,"messageExpiration":0,` +
-		`"muteExpiration":null,"isBusiness":false,"phoneNumber":""}`
+		`"muteExpiration":0,"isBusiness":false,"phoneNumber":""}`
 
 	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Content-Type", "application/json")

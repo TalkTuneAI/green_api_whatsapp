@@ -3604,7 +3604,8 @@ paths:
                   messageExpiration:
                     type: integer
                   muteExpiration:
-                    type: 'null'
+                    type: integer
+                    description: Срок отключения уведомлений в секундах; WhatsApp отдаёт 0
                   isBusiness:
                     type: boolean
                   phoneNumber:

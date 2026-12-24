@@ -5776,8 +5776,9 @@ type WaInstanceIdInstanceGetContactInfoApiTokenInstancePostOK struct {
 	IsDisappearing    bool                                                                   `json:"isDisappearing"`
 	IsMute            bool                                                                   `json:"isMute"`
 	MessageExpiration int                                                                    `json:"messageExpiration"`
-	MuteExpiration    struct{}                                                               `json:"muteExpiration"`
-	IsBusiness        bool                                                                   `json:"isBusiness"`
+	// Срок отключения уведомлений в секундах; WhatsApp отдаёт 0.
+	MuteExpiration int  `json:"muteExpiration"`
+	IsBusiness     bool `json:"isBusiness"`
 	// Телефон строкой; WhatsApp отдаёт пустую строку.
 	PhoneNumber OptString `json:"phoneNumber"`
 }
@@ -5848,7 +5849,7 @@ func (s *WaInstanceIdInstanceGetContactInfoApiTokenInstancePostOK) GetMessageExp
 }
 
 // GetMuteExpiration returns the value of MuteExpiration.
-func (s *WaInstanceIdInstanceGetContactInfoApiTokenInstancePostOK) GetMuteExpiration() struct{} {
+func (s *WaInstanceIdInstanceGetContactInfoApiTokenInstancePostOK) GetMuteExpiration() int {
 	return s.MuteExpiration
 }
 
@@ -5928,7 +5929,7 @@ func (s *WaInstanceIdInstanceGetContactInfoApiTokenInstancePostOK) SetMessageExp
 }
 
 // SetMuteExpiration sets the value of MuteExpiration.
-func (s *WaInstanceIdInstanceGetContactInfoApiTokenInstancePostOK) SetMuteExpiration(val struct{}) {
+func (s *WaInstanceIdInstanceGetContactInfoApiTokenInstancePostOK) SetMuteExpiration(val int) {
 	s.MuteExpiration = val
 }
 
