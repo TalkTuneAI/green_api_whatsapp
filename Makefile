@@ -11,9 +11,6 @@ ogen-install:
 apigen:
 	${OAPIGEN} --target ./pkg/api ./internal/api/openapi.yml
 
-partnerapi-gen:
-	${OAPIGEN} --target ./pkg/partnerapi ./internal/partnerapi/openapi.yml
-
 clean:
 	rm -rf $(OUT_DIR)
 
