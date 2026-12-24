@@ -1,0 +1,6 @@
+package: gen
+output: pkg/api/api.go
+generate:
+    models: true
+    client: true
+    embedded-spec: true

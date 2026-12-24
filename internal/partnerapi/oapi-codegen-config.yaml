@@ -1,0 +1,6 @@
+package: gen
+output: pkg/partnerapi/partnerapi.go
+generate:
+    models: true
+    client: true
+    embedded-spec: true

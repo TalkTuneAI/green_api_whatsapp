@@ -1,0 +1,5892 @@
+openapi: 3.0.1
+info:
+  title: Green API WhatsApp
+  version: 1.0.0
+servers:
+- url: https://api.green-api.com
+  description: Green API Developer
+paths:
+  /waInstance{idInstance}/getSettings/{apiTokenInstance}:
+    get:
+      summary: Получить настройки аккаунта
+      deprecated: false
+      description: Документация [GetSettings](https://green-api.com/docs/api/account/GetSettings/)
+      tags:
+      - Green API RU/Аккаунт
+      parameters:
+      - name: idInstance
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: apiTokenInstance
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  wid:
+                    type: string
+                    description: Телефон аккаунта в виде 79999999999@c.us
+                  enableLidMode:
+                    type: string
+                    description: 'yes/no: включён ли режим внутренних идентификаторов @lid'
+              example:
+                wid: 79001234567@c.us
+                countryInstance: ''
+                typeAccount: ''
+                webhookUrl: https://mysite.com/webhook/green-api/
+                webhookUrlToken: ''
+                delaySendMessagesMilliseconds: 3000
+                markIncomingMessagesReaded: 'no'
+                markIncomingMessagesReadedOnReply: 'yes'
+                sharedSession: 'no'
+                proxyInstance: system proxy
+                outgoingWebhook: 'yes'
+                outgoingMessageWebhook: 'yes'
+                outgoingAPIMessageWebhook: 'yes'
+                incomingWebhook: 'yes'
+                deviceWebhook: 'no'
+                statusInstanceWebhook: 'no'
+                stateWebhook: 'yes'
+                enableMessagesHistory: 'no'
+                keepOnlineStatus: 'yes'
+                pollMessageWebhook: 'yes'
+                incomingBlockWebhook: 'no'
+                incomingCallWebhook: 'yes'
+                editedMessageWebhook: 'no'
+                deletedMessageWebhook: 'no'
+          headers: {}
+      security: []
+  /waInstance{idInstance}/setSettings/{apiTokenInstance}:
+    post:
+      summary: Установить настройки аккаунта
+      deprecated: false
+      description: Документация [SetSettings](https://green-api.com/docs/api/account/SetSettings/)
+      tags:
+      - Green API RU/Аккаунт
+      parameters:
+      - name: idInstance
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: apiTokenInstance
+        in: path
+        required: true
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                webhookUrl:
+                  type: string
+                webhookUrlToken:
+                  type: string
+                delaySendMessagesMilliseconds:
+                  type: integer
+                markIncomingMessagesReaded:
+                  type: string
+                markIncomingMessagesReadedOnReply:
+                  type: string
+                outgoingWebhook:
+                  type: string
+                outgoingMessageWebhook:
+                  type: string
+                outgoingAPIMessageWebhook:
+                  type: string
+                incomingWebhook:
+                  type: string
+                stateWebhook:
+                  type: string
+                keepOnlineStatus:
+                  type: string
+                pollMessageWebhook:
+                  type: string
+                incomingCallWebhook:
+                  type: string
+              required:
+              - webhookUrl
+              - webhookUrlToken
+              - delaySendMessagesMilliseconds
+              - markIncomingMessagesReaded
+              - markIncomingMessagesReadedOnReply
+              - outgoingWebhook
+              - outgoingMessageWebhook
+              - outgoingAPIMessageWebhook
+              - incomingWebhook
+              - stateWebhook
+              - keepOnlineStatus
+              - pollMessageWebhook
+              - incomingCallWebhook
+            example:
+              webhookUrl: https://mysite.com/webhook/green-api/
+              webhookUrlToken: ''
+              delaySendMessagesMilliseconds: 3000
+              markIncomingMessagesReaded: 'no'
+              markIncomingMessagesReadedOnReply: 'no'
+              outgoingWebhook: 'yes'
+              outgoingMessageWebhook: 'yes'
+              outgoingAPIMessageWebhook: 'yes'
+              incomingWebhook: 'yes'
+              stateWebhook: 'yes'
+              keepOnlineStatus: 'no'
+              pollMessageWebhook: 'yes'
+              incomingCallWebhook: 'yes'
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  saveSettings:
+                    type: boolean
+                required:
+                - saveSettings
+              example:
+                saveSettings: true
+          headers: {}
+      security: []
+  /waInstance{idInstance}/getStateInstance/{apiTokenInstance}:
+    get:
+      summary: Получить состояние аккаунта
+      deprecated: false
+      description: Документация [GetStateInstance](https://green-api.com/docs/api/account/GetStateInstance/)
+      tags:
+      - Green API RU/Аккаунт
+      parameters:
+      - name: idInstance
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: apiTokenInstance
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  stateInstance:
+                    type: string
+                required:
+                - stateInstance
+              example:
+                stateInstance: authorized
+          headers: {}
+      security: []
+  /waInstance{idInstance}/getStateInstanceHistory/{apiTokenInstance}:
+    get:
+      summary: Получить историю состояний аккаунта
+      deprecated: false
+      description: Документация [getStateInstanceHistory](https://green-api.com/docs/api/account/GetStateInstanceHistory/)
+      tags:
+      - Green API RU/Аккаунт
+      parameters:
+      - name: idInstance
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: apiTokenInstance
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: count
+        in: query
+        description: Количество записей (записи отсортированы по убыванию timestamp)
+        required: true
+        example: '100'
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties: {}
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    stateInstance:
+                      type: string
+                    phoneNumber:
+                      type: string
+                    timestamp:
+                      type: integer
+                  required:
+                  - stateInstance
+                  - phoneNumber
+                  - timestamp
+              example:
+              - stateInstance: notAuthorized
+                phoneNumber: 79777055473@c.us
+                timestamp: 1780988178
+              - stateInstance: authorized
+                phoneNumber: 79777055473@c.us
+                timestamp: 1780987908
+              - stateInstance: notAuthorized
+                phoneNumber: 79777055473@c.us
+                timestamp: 1780987867
+      security: []
+  /waInstance{idInstance}/reboot/{apiTokenInstance}:
+    get:
+      summary: Перезапустить аккаунт
+      deprecated: false
+      description: Документация [Reboot](https://green-api.com/docs/api/account/Reboot/)
+      tags:
+      - Green API RU/Аккаунт
+      parameters:
+      - name: idInstance
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: apiTokenInstance
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  isReboot:
+                    type: boolean
+                required:
+                - isReboot
+              example:
+                isReboot: true
+          headers: {}
+      security: []
+  /waInstance{idInstance}/logout/{apiTokenInstance}:
+    get:
+      summary: Разлогинить аккаунт
+      deprecated: false
+      description: Документация [Logout](https://green-api.com/docs/api/account/Logout/)
+      tags:
+      - Green API RU/Аккаунт
+      parameters:
+      - name: idInstance
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: apiTokenInstance
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  isLogout:
+                    type: boolean
+                required:
+                - isLogout
+              example:
+                isLogout: true
+          headers: {}
+      security: []
+  /waInstance{idInstance}/qr/{apiTokenInstance}:
+    get:
+      summary: Получить QR-код
+      deprecated: false
+      description: Документация [QR](https://green-api.com/docs/api/account/QR/)
+      tags:
+      - Green API RU/Аккаунт
+      parameters:
+      - name: idInstance
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: apiTokenInstance
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  type:
+                    type: string
+                  message:
+                    type: string
+                required:
+                - type
+                - message
+              example:
+                type: qrCode
+                message: iVBORw0KGgoAAAANSUhEUgAAARQAAAEUCAYAAADqcMl5AAAAAklEQVR4AewaftIAABJCSURBVO3BQY7gRpIAQXei/v9l3z7GKQGCWS2NNszsD9Za64KHtda65GGttS55WGutSx7WWuuSh7XWuuRhrbUueVhrrUse1lrrkoe11rrkYa21LnlYa61LHtZa65KHtda65GGttS55WGutS374SOVvqnhD5aRiUpkqTlSmiknlpGJS+aLiDZWpYlI5qXhDZaqYVKaKSeWLiptUpooTlZOKSeVvqvjiYa21LnlYa61LHtZa65IfLqu4SeUNlaniC5WTijcqJpWpYlKZKk5UpopJ5URlqripYlKZKt6oOFGZVL6omCr+poqbVG56WGutSx7WWuuSh7XWuuSHX6byRsUbKlPFicpvUpkqJpWpYlJ5Q2WqmFSmikllqphUTipOVN5QOamYVE4qJpWTikllUpkqTlR+k8obFb/pYa21LnlYa61LHtZa65If/mNUpoqbKk4qJpWp4qTijYqTiknlRGWqeEPli4pJ5aTii4pJ5aRiUnmjYlL5L3lYa61LHtZa65KHtda65If/mIqTikllqjhRmSomlaliUpkq3lD5m1TeqJhUTiomlROVqWJSmSreqJhUblKZKv5LHtZa65KHtda65GGttS754ZdV/E0qN6lMFScVk8pUMamcVJxUTCpTxaRyUvGGyqQyVUwqk8pU8YbKVDGpTBWTyknFSc3gerwWkclJxU8W/ycNaa13ysNZalzystdYlP1ym8k+qmFSmiknlC5Wp4ouKSWWqmFSmikllqphUTlSmipOKSWWqmFROVKaK31QxqUwVk8pUMamcqEwVJyr/Zg9rrXXJw1prXfKw1lqX2B/8D1M5qThRmSq+UJkqJpWp4kTli4pJ5aTiDZWp4guVNyomlZsqvlA5qfgveVhrrUse1lrrkoe11rrkh49UpopJ5aaKqeINlROVqWJSmSpOVE5UpoqTiknlJpWbVN6ouKliUpkqTlTeqJgqTlSmiknlporf9LDWWpc8rLXWJQ9rrXWJ/cFFKm9UTCpTxRsqU8Wk8kbFpPJGxaQyVUwqU8WkclJxojJVnKi8UfGGyknFpPI3VbyhMlW8oXJSMalMFScqJxVfPKy11iUPa611ycNaa13yw0cqU8WJyqQyVUwqJxVTxaRyUnGiMlXcpDJVTCpTxRsqJyonFW+ovFExqUwqX1RMKlPFicpUMalMFScqU8UXFf8mD2utdcnDWmtd8rDWWpfYH/wilaliUjmpOFE5qZhU3qiYVE4qJpWp4guVqWJSmSreUDmp+JtUTipOVN6oOFGZKiaVk4pJZaqYVN6oeENlqvjiYa21LnlYa61LHtgrfed43qZa65IfPlKZKqaKL1SmipOKm1TeUJkq3lA5qfhC5aRiUjlRualiqrip4kTlDZWTikllqphUpoo3VKaKSeU3Pay11iUPa611ycNaa11if/CBylTxhspJxRsqU8UbKicVk8oXFV+oTBWTyhsVb6hMFScqU8WkMlW8ofJFxRsqJxVvqLxRcaIyVfymh7XWuuRhrbUueVhrrUt++Kjii4pJZVKZKiaVqWJSmSomlanijYpJ5aRiUpkqJpWTijcq3lA5qZhUTiomlTdUpoo3Kk5UpoqbVKaKqWJSmSomlTdUTiq+eFhrrUse1lrrkoe11rrkh49Upoo3VKaKNyomlaliUpkqJpWp4kTlDZWp4o2KE5UvVE4qJpU3VE4qTipOKiaVSWWqOFGZKt5QOVGZKm6qmFR+08Naa13ysNZalzystdYlP/zDKiaVNyqmikllqnhDZaqYKn5TxaQyVZxUnKj8TRWTyqTyRsWkclJxUvE3VbyhMlWcqEwVv+lhrbUueVhrrUse1lrrEvuDX6TyRsWJyknFGypfVJyofFExqUwVJypTxYnKScUXKm9UvKHyRsUbKm9UvKFyU8WkMlXc9LDWWpc8rLXWJQ9rrXXJDx+pTBVTxYnKicpUMalMKlPFP6niROWNikllqpgqTlROKiaVqeKNiknlDZWp4qTiN1W8oTJVTBUnKlPFpDKpTBWTylTxxcNaa13ysNZalzystdYlP1ymclJxojJVnFScqJxUnKi8oXJScVIxqbyhMlWcVEwqk8pUcaIyVUwqU8WkclIxqZyoTBWTyknFGypTxVRxojJVnKhMFScqv+lhrbUueVhrrUse1lrrEvuDD1ROKr5QmSpOVKaKE5U3KiaV31RxojJVvKFyUjGpTBWTyknFpDJVTCpTxYnKVPGGyk0VJyonFZPKVDGpTBV/08Naa13ysNZalzystdYl9gcfqJxUTConFScqJxWTyhcVk8pUcZPKVDGpvFHxhspUMamcVJyovFFxovJFxRsqU8WkMlW8ofJGxYnKVPGbHtZa65KHtda65GGttS6xP/hAZaqYVE4qJpWTikllqjhRmSomlZOKSWWqOFE5qXhDZar4J6lMFScqU8Wk8kbFpHJTxaQyVUwqJxWTylRxonJTxRcPa611ycNaa13ysNZal/xwmcoXFScqJypvqEwVb1TcpPJGxYnKScWkMlX8kyomlS8qTlSmipOKSWWq+ELlpOINld/0sNZalzystdYlD2utdYn9wUUqf1PFb1J5o+JEZaqYVG6q+EJlqvhC5Y2KSWWqmFTeqHhD5YuKSeWLihOVk4qbHtZa65KHtda65GGttS6xP/hAZao4UTmpOFH5myq+UJkqJpWTihOVqWJSOamYVE4qTlSmin+SyknFpDJVTCpvVLyh8kXFGypTxRcPa611ycNaa13ysNZal/xwmcpJxYnKScWkMlVMKigfdscVX6icVNykcqIyVdykclJxovJGxYnKGxWTylRxk8pUcVIxqUwVb6j8TQ9rrXXJw1prXfKw1lqX/HBZxRsqU8UbFZPKGypTxRcVb1S8UTGp/E0Vk8qkclLxhcpU8UXFFxWTyk0Vk8pJxVQxqfymh7XWuuRhrbUueVhrrUt++JdRualiUjlRmSomlf9lKl+onFS8oTJVnFS8oXJSMalMFVPFpDJVnKj8TSp/08Naa13ysNZalzystdYl9gcXqUwVk8pJxRsqb1S8oTJVTCpvVJyoTBWTyknFicpJxRsqU8WJygrew4qwhsVk8pUcaJyUvGFyknFicpU8YbKScWJyq4qlTxxcNaa13ysNZalzystdYlP/wylS9Upoo3Kk5Upoqp4ouKmyomlUllqpgqJpUTlaniDZWTiknlpGJSOal4Q+WkYqo4UZkq3lCZKk4qJpW/6WGttS55WGutSx7WWuuSHy6rOFF5o+KNiptUTipOVKaKk4o3KiaVSWWqeKPiDZWTiknlN6ncpDJVnFRMKm9UfFExqUwVNz2stdYlD2utdcnDWmtd8sMvU3lD5TepTBVvVNyk8kXFScWkcqLym1S+UJkqfpPKicpUMam8ofKbKn7Tw1prXfKw1lqXPKy11iX2Bx+oTBWTyhsVX6hMFScqb1ScqJxUnKhMFZPKGxUnKjdVnKi8UfGGyknFFypvVEwqJxWTyknFpDJVTCpTxU0Pa611ycNaa13ysNZal9gfXKTyRcWkMlVMKjdVnKi8UTGpnFRMKicVk8pUMalMFZPKScWJylTxhsobFW+onFScqEwVk8pJxaTyRsUXKicVXzystdYlD2utdcnDWmtd8sNfVjGpTCpTxaQyVUwqJxWTyqQyVbxRMancVDGpTBWTylRxUjGpTCpTxYnKVDGpnFRMKicqJxV/U8VJxaQyVUwqb1RMFb/pYa21LnlYa61LHtZa6xL7g1+kclJxojJVnKicVJyoTBVvqJxUnKhMFScqU8WJyhcVJypvVHyhMlVMKl9UnKhMFScqU8UbKicVk8obFV88rLXWJQ9rrXXJw1prXfLDRypTxUnFicpUcaIyVZyonFRMKicVJxWTylTxhsqJyknFpPKbKt5QmSomlS8qJpWp4kRlqvhCZaqYVE4qJpWpYlL5TQ9rrXXJw1prXfKw1lqX/PBRxaQyVXyh8obKScWkclJxU8WkMlX8JpWpYlJ5Q2WqmFROKk5UpopJZVKZKiaVE5Wp4kTli4pJ5aTipoqbHtZa65KHtda65GGttS754bKKSWWqmFROKiaVfxOVf5OKSeWLikllqnijYlI5qZhUTiq+qLipYlKZVG6qOKmYVKaKLx7WWuuSh7XWuuRhrbUu+eEylaliUnlDZar4QmWqeENlqrhJ5aRiUplUTireUJkqJpgfds43qWTiknlDZWp4g2VqeI3VUwqX1S8oXJS8Zse1lrrkoe11rrkYa21LrE/+EDlpOINlaniRGWqeEPlpOI3qUwVJypTxRsqJxWTyhsVJypvVHyhclLxN6lMFZPKGxWTylTxNz2stdYlD2utdcnDWmtd8sNlFZPKVHFSMalMFVPFicobFV+onFR8UXFTxRsVk8qkMlVMFV+oTBWTylTxhsrfpHJTxYnKScUXD2utdcnDWmtd8rDWWpf88FHFGypvVLyhclLxhcpUcVLxhcpJxaQyVbyhcqIyVZyonFRMKicVk8obKicVk8pU8YXKScWkMlV8UfGbHtZa65KHtda65GGttS754SOVqeKk4g2Vm1ROKr6oOFF5o+KmipOKSWWqOFF5Q2WqmFQmlanijYoTlROVNypuUpkqJpUvKr54WGutSx7WWuuSh7XWuuSHjypOKiaVqeKkYlL5TSonFScqb1ScqLxRcaJyUjFVnKhMFZPKScWkclJxojJVTConFZPKGxU3VUwqX1RMKjc9rLXWJQ9rrXXJw1prXWJ/8IHKVDGpTBWTyhcVJypTxaTyN1XcpHJS8YXKFxUnKlPFicpJxaQyVZyoTBVvqJxUTCpfVLyhclLxxcNaa13ysNZalzystdYlP1ym8kXFicqJyhsVk8pJxaQyVZyovFHxRsUbKl9UTCqTyknFicpNKlPFVHGiMlVMFZPKpPJGxaQyqUwV/6SHtda65GGttS55WGutS+wPfpHKVDGpTBWTylQxqXxRcaLyRsVNKlPFpHJS8YXKVHGTylTxhcobFScqb1RMKicVk8pUcaJyU8UXD2utdcnDWmtd8rDWWpfYH/wilS8qvlCZKt5QmSreUJkqvlD5omJS+aJiUpkqJpWTihOVqWJSOam4SeWk4kRlqjhRmSomlaniRGWq+OJhrbUueVhrrUse1lrrEvuDX6TymypOVE4qJpWp4kRlqjhRmSq+UJkqJpXfVHGiclIxqXxRcaIyVUwqJxWTyhcVk8pNFZPKScUXD2utdcnDWmtd8rDWWpf88JHKGxWTylTxhspJxaQygfdsqUwVk8pUMVXcpDJVTCpTxUnFP6nii4pJZaqYVE4q3qg4qZhUpooTlaliUpkqbqq46WGttS55WGutSx7WWuuSH/4ylaniRGWqmComlS9UTlSmit+kcqJyUnGi8m+mMlW8UTGpTBVvqJxUnKicqJyo3KQyVXzxsNZalzystdYlD2utdYn9wf8wlZOKL1S+qLhJ5aRiUnmj4g2VqeKfpHJSMalMFX+TylTxhspUcaIyVdz0sNZalzystdYlD2utdckPH6n8TRVTxRsqU8Wk8kbFicobFV+oTBUnKicqU8WJylQxqfyTVE5U/k1Upoo3VKaKSWWq+OJhrbUueVhrrUse1lrrkh8uq7hJ5UTlpOJE5QuVqeI3VUwqU8WkMlW8UfFGxU0VX6icVLyhMlW8ofJGxRcVf9PDWmtd8rDWWpc8rLXWJT/8MpU3Km5SmSpOVE4qJpU3KiaVSWWq+KJiUjlRuUllqphU3lCZKk4qfpPKVDGpTBWTyqTyhcpUMalMFTc9rLXWJQ9rrXXJw1prXfLD/3MqU8WJyonKVHFSMamcqJyonFRMKlPFpHJScVIxqXxRcaLyRsUbFZPKScVNFZPKVHFSMalMFV88rLXWJQ9rrXXJw1prXfLDf0zF31QxqbyhMlWcVNxUMalMFW+oTBVTxaQyVUwqJxVvVJyonFRMFZPKGxWTylQxqUwV/yYPa611ycNaa13ysNZal/zwyyp+U8WkclIxVUwqU8VUMalMFW9UnKh8UTGpvKHyRsWkclLxhcpNFZPKpDJVnFR8oXKiMlX8kx7WWuuSh7XWuuRhrbUu+eEylb9J5aRiUpkq3lB5Q+Wk4qRiUjmpOKl4Q+Wk4o2KSeWNii9UpopJZao4UZkqTlSmipOKE5U3VH7Tw1prXfKw1lqXPKy11iX2B2utdcHDWmtd8rDWWpc8rLXWJQ9rrXXJw1prXfKw1lqXPKy11iUPa611ycNaa13ysNZalzystdYlD2utdcnDWmtd8rDWWpc8rLXWJf8HYFCtQwVALV8AAAAASUVORK5CYII=
+          headers: {}
+      security: []
+  /waInstance{idInstance}/getAuthorizationCode/{apiTokenInstance}:
+    post:
+      summary: Авторизации по номеру телефона
+      deprecated: false
+      description: Документация [getAuthorizationCode](https://green-api.com/docs/api/account/GetAuthorizationCode/)
+      tags:
+      - Green API RU/Аккаунт
+      parameters:
+      - name: idInstance
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: apiTokenInstance
+        in: path
+        required: true
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                phoneNumber:
+                  type: integer
+              required:
+              - phoneNumber
+            example:
+              phoneNumber: 79001234567
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: boolean
+                  code:
+                    type: string
+                required:
+                - status
+                - code
+              example:
+                status: true
+                code: GAPI2015
+          headers: {}
+      security: []
+  /waInstance{idInstance}/setProfilePicture/{apiTokenInstance}:
+    post:
+      summary: Установить фото профиля
+      deprecated: false
+      description: Документация [SetProfilePicture](https://green-api.com/docs/api/account/SetProfilePicture/)
+      tags:
+      - Green API RU/Аккаунт
+      parameters:
+      - name: idInstance
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: apiTokenInstance
+        in: path
+        required: true
+        schema:
+          type: string
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                file:
+                  description: Отправляемый файл в формате *.jpg
+                  type: string
+                  format: binary
+              required:
+              - file
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  reason:
+                    type: 'null'
+                  urlAvatar:
+                    type: string
+                  setProfilePicture:
+                    type: boolean
+                required:
+                - reason
+                - urlAvatar
+                - setProfilePicture
+              example:
+                reason: null
+                urlAvatar: https://pps.whatsapp.net/v/t61.24694-24/427363644_953670539673728_6611951982054139732_n.jpg?ccb=11-4&oh=01_AdQM0J6igeTosnmfic1q98Ae2lReQK3t63VSaxgrew44mAuow&oe=65FADA13&_nc_sid=e6ed6c&_nc_cat=643
+                setProfilePicture: true
+          headers: {}
+      security: []
+  /waInstance{idInstance}/updateApiToken/{apiTokenInstance}:
+    get:
+      summary: Обновление API токена
+      deprecated: false
+      description: Документация [updateApiToken](https://green-api.com/docs/api/account/updateApiToken)
+      tags:
+      - Green API RU/Аккаунт
+      parameters:
+      - name: idInstance
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: apiTokenInstance
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  apiTokenInstance:
+                    type: string
+                required:
+                - apiTokenInstance
+              example:
+                apiTokenInstance: d4e5276df1017c259611ee08befc536022b441126d517a233d
+          headers: {}
+      security: []
+  /waInstance{idInstance}/getWaSettings/{apiTokenInstance}:
+    get:
+      summary: Получить данные аккаунта
+      deprecated: false
+      description: Документация [GetWaSettings](https://green-api.com/docs/api/account/GetWaSettings/)
+      tags:
+      - Green API RU/Аккаунт
+      parameters:
+      - name: idInstance
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: apiTokenInstance
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  avatar:
+                    type: string
+                  phone:
+                    type: string
+                  stateInstance:
+                    type: string
+                  deviceId:
+                    type: string
+                required:
+                - avatar
+                - phone
+                - stateInstance
+                - deviceId
+              example:
+                avatar: https://pps.whatsapp.net/v/t61.24694-24/255450038_606301630687404_1229899540472209484_n.jpg?stp=dst-jpg_s96x96&ccb=11-4&oh=01_AdSqyPjrKEC3j3ZOXOsakV0EUV7toKOGb7-eLr0vyqq0vQ&oe=655ADB17&_nc_sid=e6ed6c&_nc_cat=104
+                phone: '79001234567'
+                stateInstance: authorized
+                deviceId: 79001234567:8@s.whatsapp.net
+          headers: {}
+      security: []
+  /waInstance{idInstance}/sendMessage/{apiTokenInstance}:
+    post:
+      summary: Отправить текст в группу
+      deprecated: false
+      description: Документация [SendMessage](https://green-api.com/docs/api/sending/SendMessage/)
+      tags:
+      - Green API RU/Отправка
+      parameters:
+      - name: idInstance
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: apiTokenInstance
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: User-Agent
+        in: header
+        description: ''
+        required: true
+        example: GREEN-API_POSTMAN/1.0
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                chatId:
+                  type: string
+                message:
+                  type: string
+              required:
+              - chatId
+              - message
+            example:
+              chatId: 123456789012345678@g.us
+              message: test
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  idMessage:
+                    type: string
+                required:
+                - idMessage
+              example:
+                idMessage: 3EB0C767D097B7C7C030
+          headers: {}
+      security: []
+  /waInstance{idInstance}/sendPoll/{apiTokenInstance}:
+    post:
+      summary: Отправить опрос
+      deprecated: false
+      description: Документация [SendPoll](https://green-api.com/docs/api/sending/SendPoll/)
+      tags:
+      - Green API RU/Отправка
+      parameters:
+      - name: idInstance
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: apiTokenInstance
+        in: path
+        required: true
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                chatId:
+                  type: string
+                message:
+                  type: string
+                options:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      optionName:
+                        type: string
+                    required:
+                    - optionName
+                multipleAnswers:
+                  type: boolean
+              required:
+              - chatId
+              - message
+              - options
+              - multipleAnswers
+            example:
+              chatId: 79309995496@c.us
+              message: 'Please choose the color:'
+              options:
+              - optionName: green
+              - optionName: red
+              - optionName: blue
+              multipleAnswers: true
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  idMessage:
+                    type: string
+                required:
+                - idMessage
+              example:
+                idMessage: 3EB0160E742127137282
+          headers: {}
+      security: []
+  /waInstance{idInstance}/sendFileByUpload/{apiTokenInstance}:
+    post:
+      summary: Отправить видео, аудио, изображение, документ
+      deprecated: false
+      description: Документация [SendFileByUpload](https://green-api.com/docs/api/sending/SendFileByUpload/)
+      tags:
+      - Green API RU/Отправка
+      parameters:
+      - name: idInstance
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: apiTokenInstance
+        in: path
+        required: true
+        schema:
+          type: string
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                chatId:
+                  description: Идентификатор чата
+                  example: 79001234567@c.us
+                  type: string
+                caption:
+                  description: Описание под файлом. Описание добавляется к видео, изображениям. Максимальная длина поля 20000 символов.
+                  example: Описание
+                  type: string
+                file:
+                  description: Отправляемый файл
+                  type: string
+                  format: binary
+                fileName:
+                  description: 'Название файла. Должно содержать расширение файла. Требуется использовать кодировку UTF-8 без BOM. Например: test.jpg'
+                  example: window.jpg
+                  type: string
+                quotedMessageId:
+                  description: Идентификатор цитируемого сообщения,если указан то сообщение отправится с цитированием указанного сообщения чата.
+                  example: ''
+                  type: string
+              required:
+              - chatId
+              - file
+              - fileName
+            example:
+              chatId: 79001234567@c.us
+              caption: Описание
+              fileName: window.jpg
+              quotedMessageId: ''
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  idMessage:
+                    type: string
+                  urlFile:
+                    type: string
+                required:
+                - idMessage
+                - urlFile
+              example:
+                idMessage: 3EB0C767D097B7C7C030
+                urlFile: https://sw-media-out.storage.yandexcloud.net/1101776123/c1aabd48-c1c2-49b1-8f2d-f575a41777be.jpg
+          headers: {}
+      security: []
+  /waInstance{idInstance}/sendFileByUrl/{apiTokenInstance}:
+    post:
+      summary: Отправить видео, аудио, изображение, документ по URL
+      deprecated: false
+      description: Документация [SendFileByUrl](https://green-api.com/docs/api/sending/SendFileByUrl/)
+      tags:
+      - Green API RU/Отправка
+      parameters:
+      - name: idInstance
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: apiTokenInstance
+        in: path
+        required: true
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                chatId:
+                  type: string
+                urlFile:
+                  type: string
+                fileName:
+                  type: string
+                caption:
+                  type: string
+              required:
+              - chatId
+              - urlFile
+              - fileName
+              - caption
+            example:
+              chatId: 79001234567@c.us
+              urlFile: https://avatars.mds.yandex.net/get-pdb/477388/77f64197-87d2-42cf-9305-14f49c65f1da/s375
+              fileName: horse.png
+              caption: лошадка
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  idMessage:
+                    type: string
+                required:
+                - idMessage
+              example:
+                idMessage: 3EB075A72D884153EFC5
+          headers: {}
+      security: []
+  /waInstance{idInstance}/uploadFile/{apiTokenInstance}:
+    post:
+      summary: Выгрузить файл
+      deprecated: false
+      description: Документация [UploadFile](https://green-api.com/docs/api/sending/UploadFile/)
+      tags:
+      - Green API RU/Отправка
+      parameters:
+      - name: idInstance
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: apiTokenInstance
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: Content-Type
+        in: header
+        description: тип файла Content-Type в соответствии со списком MIME-типов.
+        required: false
+        example: ''
+        schema:
+          type: string
+      - name: GA-Filename
+        in: header
+        description: Если файл отсутсвует в списке MIME-типов, вы можете передать заголовок GA-Filename, указав имя файла с расширением. Это позволит загружать такие файлы, как .go или .py.
+        required: false
+        example: ''
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/octet-stream:
+            schema:
+              type: string
+              format: binary
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  urlFile:
+                    type: string
+                required:
+                - urlFile
+              example:
+                urlFile: https://sw-media-out.storage.yandexcloud.net/9903789714/95917013-579d-429f-9145-469865c4a6e8.jpg
+          headers: {}
+      security: []
+  /waInstance{idInstance}/sendLocation/{apiTokenInstance}:
+    post:
+      summary: Отправить геолокацию
+      deprecated: false
+      description: Документация [SendLocation](https://green-api.com/docs/api/sending/SendLocation/)
+      tags:
+      - Green API RU/Отправка
+      parameters:
+      - name: idInstance
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: apiTokenInstance
+        in: path
+        required: true
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                chatId:
+                  type: string
+                nameLocation:
+                  type: string
+                address:
+                  type: string
+                latitude:
+                  type: number
+                longitude:
+                  type: number
+              required:
+              - chatId
+              - nameLocation
+              - address
+              - latitude
+              - longitude
+            example:
+              chatId: 79001234567@c.us
+              nameLocation: Я здесь, приезжай
+              address: 613123, Perm
+              latitude: 44.9370129
+              longitude: 89.8728409
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  idMessage:
+                    type: string
+                required:
+                - idMessage
+              example:
+                idMessage: 3EB0133DEBFA6BD6C5AA
+          headers: {}
+      security: []
+  /waInstance{idInstance}/sendContact/{apiTokenInstance}:
+    post:
+      summary: Отправить контакт
+      deprecated: false
+      description: Документация [SendContact](https://green-api.com/docs/api/sending/SendContact/)
+      tags:
+      - Green API RU/Отправка
+      parameters:
+      - name: idInstance
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: apiTokenInstance
+        in: path
+        required: true
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                chatId:
+                  type: string
+                contact:
+                  type: object
+                  properties:
+                    phoneContact:
+                      type: integer
+                    firstName:
+                      type: string
+                    middleName:
+                      type: string
+                    lastName:
+                      type: string
+                    company:
+                      type: string
+                  required:
+                  - phoneContact
+                  - firstName
+                  - middleName
+                  - lastName
+                  - company
+              required:
+              - chatId
+              - contact
+            example:
+              chatId: 79001234567@c.us
+              contact:
+                phoneContact: 79001234568
+                firstName: Артем
+                middleName: Петрович
+                lastName: Евпаторийский
+                company: Велосипед
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  idMessage:
+                    type: string
+                required:
+                - idMessage
+              example:
+                idMessage: 3EB0DF31710A9123EC75
+          headers: {}
+      security: []
+  /waInstance{idInstance}/forwardMessages/{apiTokenInstance}:
+    post:
+      summary: Переслать сообщения
+      deprecated: false
+      description: Документация [ForwardMessages](https://green-api.com/docs/api/sending/ForwardMessages/)
+      tags:
+      - Green API RU/Отправка
+      parameters:
+      - name: idInstance
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: apiTokenInstance
+        in: path
+        required: true
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                chatId:
+                  type: string
+                chatIdFrom:
+                  type: string
+                messages:
+                  type: array
+                  items:
+                    type: string
+              required:
+              - chatId
+              - chatIdFrom
+              - messages
+            example:
+              chatId: 11001234567@c.us
+              chatIdFrom: 11001234567@c.us
+              messages:
+              - BAE587FA1CECF760
+              - BAE5608BC86F2B59
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  messages:
+                    type: array
+                    items:
+                      type: string
+                required:
+                - messages
+              example:
+                messages:
+                - BAE5DBB8DEABDA22
+                - BAE5BBA9BE3142D8
+          headers: {}
+      security: []
+  /waInstance{idInstance}/sendInteractiveButtonsReply/{apiTokenInstance}:
+    post:
+      summary: Отправить кнопки с ответом
+      deprecated: false
+      description: Документация [SendInteractiveButtonsReply](https://green-api.com/docs/api/sending/SendInteractiveButtonsReply/)
+      tags:
+      - Green API RU/Отправка
+      parameters:
+      - name: idInstance
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: apiTokenInstance
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: User-Agent
+        in: header
+        description: ''
+        required: true
+        example: GREEN-API_POSTMAN/1.0
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                chatId:
+                  type: string
+                header:
+                  type: string
+                body:
+                  type: string
+                footer:
+                  type: string
+                buttons:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      buttonId:
+                        type: string
+                      buttonText:
+                        type: string
+                    required:
+                    - buttonId
+                    - buttonText
+              required:
+              - chatId
+              - header
+              - body
+              - footer
+              - buttons
+            example:
+              chatId: 79876543210@c.us
+              header: Header text
+              body: I use Green-API to send this message to you!
+              footer: Footer text
+              buttons:
+              - buttonId: '1'
+                buttonText: First Button
+              - buttonId: '2'
+                buttonText: Second Button
+              - buttonId: '3'
+                buttonText: Third Button
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  idMessage:
+                    type: string
+                required:
+                - idMessage
+              example:
+                idMessage: 3EB0C767D097B7C7C030
+          headers: {}
+      security: []
+  /waInstance{idInstance}/sendInteractiveButtons/{apiTokenInstance}:
+    post:
+      summary: Отправить интерактивные кнопки
+      deprecated: false
+      description: Документация [SendInteractiveButtons](https://green-api.com/docs/api/sending/SendInteractiveButtons/)
+      tags:
+      - Green API RU/Отправка
+      parameters:
+      - name: idInstance
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: apiTokenInstance
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: User-Agent
+        in: header
+        description: ''
+        required: true
+        example: GREEN-API_POSTMAN/1.0
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                chatId:
+                  type: string
+                header:
+                  type: string
+                body:
+                  type: string
+                footer:
+                  type: string
+                buttons:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      type:
+                        type: string
+                      buttonId:
+                        type: string
+                      buttonText:
+                        type: string
+                      copyCode:
+                        type: string
+                      phoneNumber:
+                        type: string
+                      url:
+                        type: string
+                    required:
+                    - type
+                    - buttonId
+                    - buttonText
+              required:
+              - chatId
+              - header
+              - body
+              - footer
+              - buttons
+            example:
+              chatId: 79876543210@c.us
+              header: Header text
+              body: I use Green-API to send this message to you!
+              footer: Footer text
+              buttons:
+              - type: copy
+                buttonId: '1'
+                buttonText: Copy me
+                copyCode: Text copied
+              - type: call
+                buttonId: '2'
+                buttonText: Call me
+                phoneNumber: '79329843267'
+              - type: url
+                buttonId: '3'
+                buttonText: GREEN-API
+                url: https://green-api.com
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  idMessage:
+                    type: string
+                required:
+                - idMessage
+              example:
+                idMessage: 3EB0C767D097B7C7C030
+          headers: {}
+      security: []
+  /waInstance{idInstance}/receiveNotification/{apiTokenInstance}:
+    get:
+      summary: Получить уведомление
+      deprecated: false
+      description: Документация [ReceiveNotification](https://green-api.com/docs/api/receiving/technology-http-api/ReceiveNotification/)
+      tags:
+      - Green API RU/Получение/Получение уведомлений
+      parameters:
+      - name: idInstance
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: apiTokenInstance
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: receiveTimeout
+        in: query
+        description: Таймаут ожидания уведомления, принимает значение от 5 до 60 секунд
+        required: true
+        example: '5'
+        schema:
+          type: string
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  receiptId:
+                    type: integer
+                  body:
+                    type: object
+                    properties:
+                      typeWebhook:
+                        type: string
+                      instanceData:
+                        type: object
+                        properties:
+                          idInstance:
+                            type: integer
+                          wid:
+                            type: string
+                          typeInstance:
+                            type: string
+                        required:
+                        - idInstance
+                        - wid
+                        - typeInstance
+                      timestamp:
+                        type: integer
+                      idMessage:
+                        type: string
+                      senderData:
+                        type: object
+                        properties:
+                          chatId:
+                            type: string
+                          sender:
+                            type: string
+                          senderName:
+                            type: string
+                        required:
+                        - chatId
+                        - sender
+                        - senderName
+                      messageData:
+                        type: object
+                        properties:
+                          typeMessage:
+                            type: string
+                          textMessageData:
+                            type: object
+                            properties:
+                              textMessage:
+                                type: string
+                            required:
+                            - textMessage
+                        required:
+                        - typeMessage
+                        - textMessageData
+                    required:
+                    - typeWebhook
+                    - instanceData
+                    - timestamp
+                    - idMessage
+                    - senderData
+                    - messageData
+                required:
+                - receiptId
+                - body
+              example:
+                receiptId: 1234567
+                body:
+                  typeWebhook: incomingMessageReceived
+                  instanceData:
+                    idInstance: 1234
+                    wid: 11001234567@c.us
+                    typeInstance: whatsapp
+                  timestamp: 1588091580
+                  idMessage: F7AEC1B7086ECDC7E6E45923F5EDB825
+                  senderData:
+                    chatId: 79001234568@c.us
+                    sender: 79001234568@c.us
+                    senderName: Green API
+                  messageData:
+                    typeMessage: textMessage
+                    textMessageData:
+                      textMessage: I use Green-API to send this message to you!
+          headers: {}
+      security: []
+  /waInstance{idInstance}/deleteNotification/{apiTokenInstance}/{receiptId}:
+    delete:
+      summary: Удалить уведомление
+      deprecated: false
+      description: Документация [DeleteNotification](https://green-api.com/docs/api/receiving/technology-http-api/DeleteNotification/)
+      tags:
+      - Green API RU/Получение/Получение уведомлений
+      parameters:
+      - name: idInstance
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: apiTokenInstance
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: receiptId
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  result:
+                    type: boolean
+                  reason:
+                    type: string
+                required:
+                - result
+                - reason
+              example:
+                result: true
+                reason: ''
+          headers: {}
+      security: []
+  /waInstance{idInstance}/downloadFile/{apiTokenInstance}:
+    post:
+      summary: Скачать файл из входящего сообщения
+      deprecated: false
+      description: Документация [DownloadFile](https://green-api.com/docs/api/receiving/files/DownloadFile/)
+      tags:
+      - Green API RU/Получение/Получение файлов
+      parameters:
+      - name: idInstance
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: apiTokenInstance
+        in: path
+        required: true
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                chatId:
+                  type: string
+                idMessage:
+                  type: string
+              required:
+              - chatId
+              - idMessage
+            example:
+              chatId: 712345678910@c.us
+              idMessage: BE1DC86343987976E39B5FF354D7FF12
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  downloadUrl:
+                    type: string
+                required:
+                - downloadUrl
+              example:
+                downloadUrl: https://sw-media.storage.net/1101000000/f5f78319-c063-4ed1-95c5-568123456789.jpeg
+          headers: {}
+      security: []
+  /waInstance{idInstance}/getChatHistory/{apiTokenInstance}:
+    post:
+      summary: Получить историю сообщений чата
+      deprecated: false
+      description: Документация [GetChatHistory](https://green-api.com/docs/api/journals/GetChatHistory/)
+      tags:
+      - Green API RU/Журналы
+      parameters:
+      - name: idInstance
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: apiTokenInstance
+        in: path
+        required: true
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                chatId:
+                  type: string
+                count:
+                  type: integer
+              required:
+              - chatId
+              - count
+            example:
+              chatId: 79001234567@c.us
+              count: 100
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    type:
+                      type: string
+                    idMessage:
+                      type: string
+                    timestamp:
+                      type: integer
+                    typeMessage:
+                      type: string
+                    chatId:
+                      type: string
+                    textMessage:
+                      type: string
+                    statusMessage:
+                      type: string
+                    sendByApi:
+                      type: boolean
+                    deletedMessageId:
+                      type: string
+                    editedMessageId:
+                      type: string
+                    isEdited:
+                      type: boolean
+                    isDeleted:
+                      type: boolean
+                    senderId:
+                      type: string
+                    senderName:
+                      type: string
+                    senderContactName:
+                      type: string
+                  required:
+                  - type
+                  - idMessage
+                  - timestamp
+                  - typeMessage
+                  - chatId
+                  - textMessage
+                  - deletedMessageId
+                  - editedMessageId
+                  - isEdited
+                  - isDeleted
+              example:
+              - type: outgoing
+                idMessage: BAE5D12345ABCDEF
+                timestamp: 1587412276
+                typeMessage: textMessage
+                chatId: 79001234567@c.us
+                textMessage: Hello man
+                statusMessage: read
+                sendByApi: true
+                deletedMessageId: ''
+                editedMessageId: ''
+                isEdited: false
+                isDeleted: false
+              - type: incoming
+                idMessage: 9DB14F14A253D33F4A9CD84123456789
+                timestamp: 1706522263
+                typeMessage: textMessage
+                chatId: 120363153000000000@g.us
+                textMessage: Hi
+                senderId: 70000000012@c.us
+                senderName: Rachel
+                senderContactName: Rachel 2
+                deletedMessageId: ''
+                editedMessageId: ''
+                isEdited: false
+                isDeleted: false
+          headers: {}
+      security: []
+  /waInstance{idInstance}/getMessage/{apiTokenInstance}:
+    post:
+      summary: Получить сообщение чата
+      deprecated: false
+      description: Документация [GetMessage](https://green-api.com/docs/api/journals/GetMessage/)
+      tags:
+      - Green API RU/Журналы
+      parameters:
+      - name: idInstance
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: apiTokenInstance
+        in: path
+        required: true
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                chatId:
+                  type: string
+                idMessage:
+                  type: string
+              required:
+              - chatId
+              - idMessage
+            example:
+              chatId: 120363043968066561@g.us
+              idMessage: BAE5F4886F6F2D05
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  type:
+                    type: string
+                  idMessage:
+                    type: string
+                  timestamp:
+                    type: integer
+                  typeMessage:
+                    type: string
+                  chatId:
+                    type: string
+                  textMessage:
+                    type: string
+                  senderId:
+                    type: string
+                  senderName:
+                    type: string
+                  senderContactName:
+                    type: string
+                  deletedMessageId:
+                    type: string
+                  editedMessageId:
+                    type: string
+                  isEdited:
+                    type: boolean
+                  isDeleted:
+                    type: boolean
+                required:
+                - type
+                - idMessage
+                - timestamp
+                - typeMessage
+                - chatId
+                - textMessage
+                - senderId
+                - senderName
+                - senderContactName
+                - deletedMessageId
+                - editedMessageId
+                - isEdited
+                - isDeleted
+              example:
+                type: incoming
+                idMessage: 9DB14F14A253D33F4A9CD84123456789
+                timestamp: 1706522263
+                typeMessage: textMessage
+                chatId: 120363153000000000@g.us
+                textMessage: Привет
+                senderId: 70000000012@c.us
+                senderName: Николай
+                senderContactName: Коля
+                deletedMessageId: ''
+                editedMessageId: ''
+                isEdited: false
+                isDeleted: false
+          headers: {}
+      security: []
+  /waInstance{idInstance}/lastIncomingMessages/{apiTokenInstance}:
+    get:
+      summary: Получить журнал входящих сообщений
+      deprecated: false
+      description: Документация [LastIncomingMessages](https://green-api.com/docs/api/journals/LastIncomingMessages/)
+      tags:
+      - Green API RU/Журналы
+      parameters:
+      - name: idInstance
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: apiTokenInstance
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: minutes
+        in: query
+        description: Время в минутах
+        required: true
+        example: '1440'
+        schema:
+          type: string
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    type:
+                      type: string
+                    idMessage:
+                      type: string
+                    timestamp:
+                      type: integer
+                    typeMessage:
+                      type: string
+                    chatId:
+                      type: string
+                    textMessage:
+                      type: string
+                    senderId:
+                      type: string
+                    senderName:
+                      type: string
+                    senderContactName:
+                      type: string
+                    deletedMessageId:
+                      type: string
+                    editedMessageId:
+                      type: string
+                    isEdited:
+                      type: boolean
+                    isDeleted:
+                      type: boolean
+                    extendedTextMessageData:
+                      type: object
+                      properties:
+                        text:
+                          type: string
+                      required:
+                      - text
+                    quotedMessage:
+                      type: object
+                      properties:
+                        stanzaId:
+                          type: string
+                        participant:
+                          type: string
+                      required:
+                      - stanzaId
+                      - participant
+                  required:
+                  - type
+                  - idMessage
+                  - timestamp
+                  - typeMessage
+                  - chatId
+                  - senderId
+                  - senderName
+                  - senderContactName
+                  - deletedMessageId
+                  - editedMessageId
+                  - isEdited
+                  - isDeleted
+              example:
+              - type: incoming
+                idMessage: 9DB14F14A253D33F4A9CD84123456789
+                timestamp: 1706522263
+                typeMessage: textMessage
+                chatId: 120363153000000000@g.us
+                textMessage: Hi
+                senderId: 70000000012@c.us
+                senderName: Rachel
+                senderContactName: Rachel 2
+                deletedMessageId: ''
+                editedMessageId: ''
+                isEdited: false
+                isDeleted: false
+              - type: incoming
+                idMessage: 3A1EBA0F23004BD415BB
+                timestamp: 1706601621
+                typeMessage: reactionMessage
+                chatId: 70000000012@c.us
+                extendedTextMessageData:
+                  text: 😄
+                quotedMessage:
+                  stanzaId: B4D7D8A1A7D887D5580F000000000000
+                  participant: 70000000012@c.us
+                senderId: 70000000013@c.us
+                senderName: Rachel
+                senderContactName: Rachel 2
+                deletedMessageId: ''
+                editedMessageId: ''
+                isEdited: false
+                isDeleted: false
+          headers: {}
+      security: []
+  /waInstance{idInstance}/lastOutgoingMessages/{apiTokenInstance}:
+    get:
+      summary: Получить журнал отправленных сообщений
+      deprecated: false
+      description: Документация [LastOutgoingMessages](https://green-api.com/docs/api/journals/LastOutgoingMessages/)
+      tags:
+      - Green API RU/Журналы
+      parameters:
+      - name: idInstance
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: apiTokenInstance
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: minutes
+        in: query
+        description: Время в минутах
+        required: true
+        example: '1440'
+        schema:
+          type: string
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    type:
+                      type: string
+                    idMessage:
+                      type: string
+                    timestamp:
+                      type: integer
+                    typeMessage:
+                      type: string
+                    chatId:
+                      type: string
+                    textMessage:
+                      type: string
+                    statusMessage:
+                      type: string
+                    sendByApi:
+                      type: boolean
+                    deletedMessageId:
+                      type: string
+                    editedMessageId:
+                      type: string
+                    isEdited:
+                      type: boolean
+                    isDeleted:
+                      type: boolean
+                    extendedTextMessageData:
+                      type: object
+                      properties:
+                        text:
+                          type: string
+                      required:
+                      - text
+                    quotedMessage:
+                      type: object
+                      properties:
+                        stanzaId:
+                          type: string
+                        participant:
+                          type: string
+                      required:
+                      - stanzaId
+                      - participant
+                  required:
+                  - type
+                  - idMessage
+                  - timestamp
+                  - typeMessage
+                  - chatId
+                  - statusMessage
+                  - sendByApi
+                  - deletedMessageId
+                  - editedMessageId
+                  - isEdited
+                  - isDeleted
+              example:
+              - type: outgoing
+                idMessage: BAE5143000000000
+                timestamp: 1706761225
+                typeMessage: textMessage
+                chatId: 70000000012@c.us
+                textMessage: Привет
+                statusMessage: read
+                sendByApi: true
+                deletedMessageId: ''
+                editedMessageId: ''
+                isEdited: false
+                isDeleted: false
+              - type: outgoing
+                idMessage: 3A1EBA0F23004BD415BB
+                timestamp: 1706601621
+                typeMessage: reactionMessage
+                chatId: 70000000012@c.us
+                extendedTextMessageData:
+                  text: 😄
+                quotedMessage:
+                  stanzaId: B4D7D8A1A7D887D5580F000000000000
+                  participant: 70000000012@c.us
+                statusMessage: read
+                sendByApi: false
+                deletedMessageId: ''
+                editedMessageId: ''
+                isEdited: false
+                isDeleted: false
+          headers: {}
+      security: []
+  /waInstance{idInstance}/lastIncomingCalls/{apiTokenInstance}:
+    get:
+      summary: Получить журнал входящих звонков
+      deprecated: false
+      description: Документация [LastIncomingCalls](https://green-api.com/docs/api/journals/LastIncomingCalls/)
+      tags:
+      - Green API RU/Журналы
+      parameters:
+      - name: idInstance
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: apiTokenInstance
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: minutes
+        in: query
+        description: Время в минутах
+        required: true
+        example: '1440'
+        schema:
+          type: string
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    type:
+                      type: string
+                    idMessage:
+                      type: string
+                    timestamp:
+                      type: integer
+                    typeMessage:
+                      type: string
+                    chatId:
+                      type: string
+                    duration:
+                      type: integer
+                    isVideo:
+                      type: boolean
+                    status:
+                      type: string
+              example:
+              - type: incoming
+                idMessage: F33E8701AGHY4DE04254CBBAE21EC046
+                timestamp: 1754455764
+                typeMessage: incomingCall
+                chatId: 79001234567@c.us
+                duration: 3
+                isVideo: false
+                status: pickUp
+          headers: {}
+      security: []
+  /waInstance{idInstance}/lastOutgoingCalls/{apiTokenInstance}:
+    get:
+      summary: Получить журнал исходящих звонков
+      deprecated: false
+      description: Документация [LastOutgoingCalls](https://green-api.com/docs/api/journals/LastOutgoingCalls/)
+      tags:
+      - Green API RU/Журналы
+      parameters:
+      - name: idInstance
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: apiTokenInstance
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: minutes
+        in: query
+        description: Время в минутах
+        required: true
+        example: '1440'
+        schema:
+          type: string
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    type:
+                      type: string
+                    idMessage:
+                      type: string
+                    timestamp:
+                      type: integer
+                    typeMessage:
+                      type: string
+                    chatId:
+                      type: string
+                    duration:
+                      type: integer
+                    isVideo:
+                      type: boolean
+                    status:
+                      type: string
+              example:
+              - type: outgoing
+                idMessage: F33E8701AGHY4DE04254CBBAE21EC046
+                timestamp: 1754455764
+                typeMessage: outgoingCall
+                chatId: 79001234567@c.us
+                duration: 3
+                isVideo: false
+                status: pickUp
+          headers: {}
+      security: []
+  /waInstance{idInstance}/getMessagesCount/{apiTokenInstance}:
+    get:
+      summary: Получить количество сообщений к отправке
+      deprecated: false
+      description: Документация [GetMessagesCount](https://green-api.com/docs/api/queues/GetMessagesCount)
+      tags:
+      - Green API RU/Очереди
+      parameters:
+      - name: idInstance
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: apiTokenInstance
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  count:
+                    type: integer
+                required:
+                - count
+              example:
+                count: 0
+          headers: {}
+      security: []
+  /waInstance{idInstance}/showMessagesQueue/{apiTokenInstance}:
+    get:
+      summary: Получить очередь сообщений к отправке
+      deprecated: false
+      description: Документация [ShowMessagesQueue](https://green-api.com/docs/api/queues/ShowMessagesQueue/)
+      tags:
+      - Green API RU/Очереди
+      parameters:
+      - name: idInstance
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: apiTokenInstance
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    messageID:
+                      type: string
+                    type:
+                      type: string
+                    body:
+                      type: object
+                      properties:
+                        chatId:
+                          type: string
+                        message:
+                          type: string
+                        linkPreview:
+                          type: boolean
+                        typePreview:
+                          type: string
+                        customPreview:
+                          type: object
+                          properties:
+                            title:
+                              type: string
+                            description:
+                              type: string
+                            urlFile:
+                              type: string
+                            link:
+                              type: string
+                          required:
+                          - title
+                          - description
+                          - urlFile
+                          - link
+                        typingTime:
+                          type: 'null'
+                        quotedMessageId:
+                          type: string
+                        options:
+                          type: array
+                          items:
+                            type: object
+                            properties:
+                              optionName:
+                                type: string
+                            required:
+                            - optionName
+                        fileName:
+                          type: string
+                        caption:
+                          type: string
+                        archive:
+                          type: boolean
+                        urlFile:
+                          type: string
+                        latitude:
+                          type: number
+                        longitude:
+                          type: number
+                        nameLocation:
+                          type: string
+                        address:
+                          type: string
+                        contact:
+                          type: object
+                          properties:
+                            phoneContact:
+                              type: integer
+                            firstName:
+                              type: string
+                            lastName:
+                              type: string
+                            middleName:
+                              type: string
+                            company:
+                              type: string
+                          required:
+                          - phoneContact
+                          - firstName
+                          - lastName
+                          - middleName
+                          - company
+                        urlLink:
+                          type: string
+                        chatIdFrom:
+                          type: string
+                        messages:
+                          type: array
+                          items:
+                            type: string
+                      required:
+                      - chatId
+                      - chatIdFrom
+                      - messages
+                    messagesIDs:
+                      type: array
+                      items:
+                        type: string
+                  required:
+                  - messageID
+                  - type
+                  - body
+              example:
+              - messageID: BAE123456789
+                type: sendMessage
+                body:
+                  chatId: 11001234567@c.us
+                  message: I use Green-API to send this message to you!
+                  linkPreview: true
+              - messageID: BAE1234567123
+                type: sendMessage
+                body:
+                  chatId: 11001234567@c.us
+                  message: Hello
+                  quotedMessageId: BAE123456789
+                  linkPreview: true
+              - messageID: BAE5DE8CA912345
+                type: sendPoll
+                body:
+                  chatId: 11001234567@c.us
+                  message: 'Please choose the color:'
+                  options:
+                  - optionName: green
+                  - optionName: red
+              - messageID: BAE1234567789
+                type: sendFileByUrl
+                body:
+                  fileName: test.jpg
+                  chatId: 11001234567@c.us
+                  quotedMessageId: BAE1234567159
+                  caption: caption
+                  archive: false
+                  urlFile: https://sw-media-out.storage.yandexcloud.net/1101123456/5005fe15-23ee-43ef-8535-35e1dff8315c.jpg
+              - messageID: BAE1234561230
+                type: sendLocation
+                body:
+                  chatId: 11001234567@c.us
+                  latitude: 44.9370129
+                  longitude: 89.8728409
+                  nameLocation: I'm here, come
+                  address: 613123, Perm
+              - messageID: BAE1234567456
+                type: sendContact
+                body:
+                  chatId: 11001234567@c.us
+                  contact:
+                    phoneContact: 79001234568
+                    firstName: Артем
+                    lastName: Евпаторийский
+                    middleName: Петрович
+                    company: Велосипед
+              - messageID: BAE1234567891234
+                type: sendLink
+                body:
+                  chatId: 11001234567@c.us
+                  urlLink: https://green-api.com/docs/api/sending/SendLink/
+              - messagesIDs:
+                - BAE1234561256
+                - BAE1234561278
+                type: ForwardMessages
+                body:
+                  chatId: 11001234567@g.us
+                  chatIdFrom: 12036304684212345@g.us
+                  messages:
+                  - BAE1234561296
+                  - BAE1234561205
+          headers: {}
+      security: []
+  /waInstance{idInstance}/clearMessagesQueue/{apiTokenInstance}:
+    get:
+      summary: Очистить очередь сообщений к отправке
+      deprecated: false
+      description: Документация [ClearMessagesQueue](https://green-api.com/docs/api/queues/ClearMessagesQueue/)
+      tags:
+      - Green API RU/Очереди
+      parameters:
+      - name: idInstance
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: apiTokenInstance
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  isCleared:
+                    type: boolean
+                required:
+                - isCleared
+              example:
+                isCleared: true
+          headers: {}
+      security: []
+  /waInstance{idInstance}/getWebhooksCount/{apiTokenInstance}:
+    get:
+      summary: Получить количество уведомлений во входящей очереди
+      deprecated: false
+      description: Документация [GetWebhooksCount](https://green-api.com/docs/api/queues/GetWebhooksCount/)
+      tags:
+      - Green API RU/Очереди
+      parameters:
+      - name: idInstance
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: apiTokenInstance
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  count:
+                    type: integer
+                required:
+                - count
+              example:
+                count: 0
+          headers: {}
+      security: []
+  /waInstance{idInstance}/clearWebhooksQueue/{apiTokenInstance}:
+    delete:
+      summary: Очистить очередь входящих уведомлений
+      deprecated: false
+      description: Документация [ClearWebhooksQueue](https://green-api.com/docs/api/queues/ClearWebhooksQueue/)
+      tags:
+      - Green API RU/Очереди
+      parameters:
+      - name: idInstance
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: apiTokenInstance
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  isCleared:
+                    type: boolean
+                  reason:
+                    type: string
+                required:
+                - isCleared
+                - reason
+              example:
+                isCleared: true
+                reason: ''
+          headers: {}
+      security: []
+  /waInstance{idInstance}/createGroup/{apiTokenInstance}:
+    post:
+      summary: Создать группу
+      deprecated: false
+      description: Документация [CreateGroup](https://green-api.com/docs/api/groups/CreateGroup/)
+      tags:
+      - Green API RU/Группы
+      parameters:
+      - name: idInstance
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: apiTokenInstance
+        in: path
+        required: true
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                groupName:
+                  type: string
+                chatIds:
+                  type: array
+                  items:
+                    type: string
+              required:
+              - groupName
+              - chatIds
+            example:
+              groupName: Group created by Green API
+              chatIds:
+              - 79001234568@c.us
+              - 79001234569@c.us
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  created:
+                    type: boolean
+                  chatId:
+                    type: string
+                  groupInviteLink:
+                    type: string
+                required:
+                - created
+                - chatId
+                - groupInviteLink
+              example:
+                created: true
+                chatId: 79001234567-1587570015@g.us
+                groupInviteLink: https://chat.whatsapp.com/XXXXXXXXXXXXXXXXXXXXXX
+          headers: {}
+      security: []
+  /waInstance{idInstance}/updateGroupName/{apiTokenInstance}:
+    post:
+      summary: Изменить имя группы
+      deprecated: false
+      description: Документация [UpdateGroupName](https://green-api.com/docs/api/groups/UpdateGroupName/)
+      tags:
+      - Green API RU/Группы
+      parameters:
+      - name: idInstance
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: apiTokenInstance
+        in: path
+        required: true
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                groupId:
+                  type: string
+                groupName:
+                  type: string
+              required:
+              - groupId
+              - groupName
+            example:
+              groupId: 79001234567-1587570015@g.us
+              groupName: Group created by Green API+
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  updateGroupName:
+                    type: boolean
+                required:
+                - updateGroupName
+              example:
+                updateGroupName: true
+          headers: {}
+      security: []
+  /waInstance{idInstance}/getGroupData/{apiTokenInstance}:
+    post:
+      summary: Получить информацию о группе
+      deprecated: false
+      description: Документация [GetGroupData](https://green-api.com/docs/api/groups/GetGroupData/)
+      tags:
+      - Green API RU/Группы
+      parameters:
+      - name: idInstance
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: apiTokenInstance
+        in: path
+        required: true
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                groupId:
+                  type: string
+              required:
+              - groupId
+            example:
+              groupId: 79001234567-1587570015@g.us
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  groupId:
+                    type: string
+                  owner:
+                    type: string
+                  subject:
+                    type: string
+                  creation:
+                    type: integer
+                  participants:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        id:
+                          type: string
+                        isAdmin:
+                          type: boolean
+                        isSuperAdmin:
+                          type: boolean
+                      required:
+                      - id
+                      - isAdmin
+                      - isSuperAdmin
+                  subjectTime:
+                    type: integer
+                  subjectOwner:
+                    type: string
+                  groupInviteLink:
+                    type: string
+                required:
+                - groupId
+                - owner
+                - subject
+                - creation
+                - participants
+                - subjectTime
+                - subjectOwner
+                - groupInviteLink
+              example:
+                groupId: 79001234567-1581234048@g.us
+                owner: 79001234567@c.us
+                subject: Green API Group
+                creation: 1587570015
+                participants:
+                - id: 79001234567@c.us
+                  isAdmin: true
+                  isSuperAdmin: true
+                - id: 79001234568@c.us
+                  isAdmin: true
+                  isSuperAdmin: false
+                - id: 79001234569@c.us
+                  isAdmin: false
+                  isSuperAdmin: false
+                subjectTime: 1587737715
+                subjectOwner: 79001234567@c.us
+                groupInviteLink: https://chat.whatsapp.com/xxxxxxxxxxxxxxxxxxxxxx
+          headers: {}
+      security: []
+  /waInstance{idInstance}/addGroupParticipant/{apiTokenInstance}:
+    post:
+      summary: Добавить участника в группу
+      deprecated: false
+      description: Документация [AddGroupParticipant](https://green-api.com/docs/api/groups/AddGroupParticipant/)
+      tags:
+      - Green API RU/Группы
+      parameters:
+      - name: idInstance
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: apiTokenInstance
+        in: path
+        required: true
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                groupId:
+                  type: string
+                participantChatId:
+                  type: string
+              required:
+              - groupId
+              - participantChatId
+            example:
+              groupId: 79001234567-1587570015@g.us
+              participantChatId: 79001234565@c.us
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  addParticipant:
+                    type: boolean
+                required:
+                - addParticipant
+              example:
+                addParticipant: true
+          headers: {}
+      security: []
+  /waInstance{idInstance}/removeGroupParticipant/{apiTokenInstance}:
+    post:
+      summary: Удалить участника из группы
+      deprecated: false
+      description: Документация [RemoveGroupParticipant](https://green-api.com/docs/api/groups/RemoveGroupParticipant/)
+      tags:
+      - Green API RU/Группы
+      parameters:
+      - name: idInstance
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: apiTokenInstance
+        in: path
+        required: true
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                groupId:
+                  type: string
+                participantChatId:
+                  type: string
+              required:
+              - groupId
+              - participantChatId
+            example:
+              groupId: 79001234567-1587570015@g.us
+              participantChatId: 79001234565@c.us
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  removeParticipant:
+                    type: boolean
+                required:
+                - removeParticipant
+              example:
+                removeParticipant: true
+          headers: {}
+      security: []
+  /waInstance{idInstance}/setGroupAdmin/{apiTokenInstance}:
+    post:
+      summary: Назначить права администратора группы
+      deprecated: false
+      description: Документация [SetGroupAdmin](https://green-api.com/docs/api/groups/SetGroupAdmin/)
+      tags:
+      - Green API RU/Группы
+      parameters:
+      - name: idInstance
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: apiTokenInstance
+        in: path
+        required: true
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                groupId:
+                  type: string
+                participantChatId:
+                  type: string
+              required:
+              - groupId
+              - participantChatId
+            example:
+              groupId: 79001234567-1587570015@g.us
+              participantChatId: 79001234565@c.us
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  setGroupAdmin:
+                    type: boolean
+                required:
+                - setGroupAdmin
+              example:
+                setGroupAdmin: true
+          headers: {}
+      security: []
+  /waInstance{idInstance}/removeAdmin/{apiTokenInstance}:
+    post:
+      summary: Отозвать права администратора группы
+      deprecated: false
+      description: Документация [RemoveAdmin](https://green-api.com/docs/api/groups/RemoveAdmin/)
+      tags:
+      - Green API RU/Группы
+      parameters:
+      - name: idInstance
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: apiTokenInstance
+        in: path
+        required: true
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                groupId:
+                  type: string
+                participantChatId:
+                  type: string
+              required:
+              - groupId
+              - participantChatId
+            example:
+              groupId: 79001234567-1587570015@g.us
+              participantChatId: 79001234565@c.us
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  removeAdmin:
+                    type: boolean
+                required:
+                - removeAdmin
+              example:
+                removeAdmin: true
+          headers: {}
+      security: []
+  /waInstance{idInstance}/setGroupPicture/{apiTokenInstance}:
+    post:
+      summary: Установить фото группы
+      deprecated: false
+      description: Документация [SetGroupPicture](https://green-api.com/docs/api/groups/SetGroupPicture/)
+      tags:
+      - Green API RU/Группы
+      parameters:
+      - name: idInstance
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: apiTokenInstance
+        in: path
+        required: true
+        schema:
+          type: string
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                file:
+                  description: Отправляемый файл в формате *.jpg
+                  type: string
+                  format: binary
+                groupId:
+                  description: идентификатор группы, например 74433384355-1585564682@g.us
+                  example: 120363022730913588@g.us
+                  type: string
+              required:
+              - file
+              - groupId
+            example:
+              groupId: 120363022730913588@g.us
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  setGroupPicture:
+                    type: boolean
+                  urlAvatar:
+                    type: string
+                  reason:
+                    type: string
+                required:
+                - setGroupPicture
+                - urlAvatar
+                - reason
+              example:
+                setGroupPicture: true
+                urlAvatar: https://pps.whatsapp.net/v/t61.24694-24/138639660_724754321806449_9118612187814397965_n.jpg?oh=997b0bb13b6bbb750432a86d4b8d935d&oe=600****BB4
+                reason: ''
+          headers: {}
+      security: []
+  /waInstance{idInstance}/leaveGroup/{apiTokenInstance}:
+    post:
+      summary: Выйти из группы
+      deprecated: false
+      description: Документация [LeaveGroup](https://green-api.com/docs/api/groups/LeaveGroup/)
+      tags:
+      - Green API RU/Группы
+      parameters:
+      - name: idInstance
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: apiTokenInstance
+        in: path
+        required: true
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                groupId:
+                  type: string
+              required:
+              - groupId
+            example:
+              groupId: 79001234567-1587570015@g.us
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  leaveGroup:
+                    type: boolean
+                required:
+                - leaveGroup
+              example:
+                leaveGroup: true
+          headers: {}
+      security: []
+  /waInstance{idInstance}/updateGroupSettings/{apiTokenInstance}:
+    post:
+      summary: Обновить настройки группы
+      deprecated: false
+      description: Документация [UpdateGroupSettings](https://green-api.com/docs/api/groups/UpdateGroupSettings)
+      tags:
+      - Green API RU/Группы
+      parameters:
+      - name: idInstance
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: apiTokenInstance
+        in: path
+        required: true
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                groupId:
+                  type: string
+                allowParticipantsEditGroupSettings:
+                  type: boolean
+                allowParticipantsSendMessages:
+                  type: boolean
+              required:
+              - groupId
+              - allowParticipantsEditGroupSettings
+              - allowParticipantsSendMessages
+            example:
+              groupId: 79001234567-1587570015@g.us
+              allowParticipantsEditGroupSettings: true
+              allowParticipantsSendMessages: true
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  updateGroupSettings:
+                    type: boolean
+                  reason:
+                    type: string
+                required:
+                - updateGroupSettings
+                - reason
+              example:
+                updateGroupSettings: true
+                reason: ''
+          headers: {}
+      security: []
+  /waInstance{idInstance}/sendTextStatus/{apiTokenInstance}:
+    post:
+      summary: Отправить текстовый статус
+      deprecated: false
+      description: Документация [SendTextStatus](https://green-api.com/docs/api/statuses/SendTextStatus/)
+      tags:
+      - Green API RU/Статусы
+      parameters:
+      - name: idInstance
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: apiTokenInstance
+        in: path
+        required: true
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                message:
+                  type: string
+                backgroundColor:
+                  type: string
+                font:
+                  type: string
+                participants:
+                  type: array
+                  items:
+                    type: string
+              required:
+              - message
+              - backgroundColor
+              - font
+              - participants
+            example:
+              message: I use Green-API to send this message!
+              backgroundColor: '#000000'
+              font: SERIF
+              participants:
+              - 70000001234@c.us
+              - 440000001234@c.us
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  idMessage:
+                    type: string
+                required:
+                - idMessage
+              example:
+                idMessage: 3EB0C767D097B7C7C030
+          headers: {}
+      security: []
+  /waInstance{idInstance}/sendVoiceStatus/{apiTokenInstance}:
+    post:
+      summary: Отправить голосовой статус
+      deprecated: false
+      description: Документация [SendVoiceStatus](https://green-api.com/docs/api/statuses/SendVoiceStatus/)
+      tags:
+      - Green API RU/Статусы
+      parameters:
+      - name: idInstance
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: apiTokenInstance
+        in: path
+        required: true
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                urlFile:
+                  type: string
+                fileName:
+                  type: string
+                backgroundColor:
+                  type: string
+                participants:
+                  type: array
+                  items:
+                    type: string
+              required:
+              - urlFile
+              - fileName
+              - backgroundColor
+              - participants
+            example:
+              urlFile: https://my.site.com/audio/music.mp3
+              fileName: music.mp3
+              backgroundColor: '#FFFFFF'
+              participants:
+              - 70000001234@c.us
+              - 440000001234@c.us
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  idMessage:
+                    type: string
+                required:
+                - idMessage
+              example:
+                idMessage: 3EB0C767D097B7C7C030
+          headers: {}
+      security: []
+  /waInstance{idInstance}/sendMediaStatus/{apiTokenInstance}:
+    post:
+      summary: Отправить медиа статус
+      deprecated: false
+      description: Документация [SendMediaStatus](https://green-api.com/docs/api/statuses/SendMediaStatus/)
+      tags:
+      - Green API RU/Статусы
+      parameters:
+      - name: idInstance
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: apiTokenInstance
+        in: path
+        required: true
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                urlFile:
+                  type: string
+                fileName:
+                  type: string
+                caption:
+                  type: string
+                participants:
+                  type: array
+                  items:
+                    type: string
+              required:
+              - urlFile
+              - fileName
+              - caption
+              - participants
+            example:
+              urlFile: https://my.site.com/img/horse.png
+              fileName: horse.png
+              caption: Little horse
+              participants:
+              - 70000001234@c.us
+              - 440000001234@c.us
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  idMessage:
+                    type: string
+                required:
+                - idMessage
+              example:
+                idMessage: 3EB0C767D097B7C7C030
+          headers: {}
+      security: []
+  /waInstance{idInstance}/getOutgoingStatuses/{apiTokenInstance}:
+    get:
+      summary: Получить исходящие статусы
+      deprecated: false
+      description: Документация [GetOutgoingStatuses](https://green-api.com/docs/api/statuses/GetOutgoingStatuses/)
+      tags:
+      - Green API RU/Статусы
+      parameters:
+      - name: idInstance
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: apiTokenInstance
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: minutes
+        in: query
+        description: ''
+        required: true
+        example: '1440'
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              properties: {}
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties: {}
+              example:
+              - type: outgoing
+                idMessage: BAE5018000000000
+                timestamp: 1710134811
+                typeMessage: extendedTextMessage
+                chatId: 70000000001@c.us
+                textMessage: I use Green-API to send this story!
+                extendedTextMessage:
+                  text: I use Green-API to send this story!
+                  backgroundColor: '#228B22'
+                  font: SERIF
+                  participants:
+                  - 70000000001@c.us
+                  - 70000000002@c.us
+                statusMessage: read
+                sendByApi: true
+              - type: outgoing
+                idMessage: BAE5207000000000
+                timestamp: 1710134814
+                typeMessage: imageMessage
+                chatId: 70000000001@c.us
+                participants: []
+                downloadUrl: https://sw-media.storage.yandexcloud.net/1101000000/dcf81410-bdbc-4aed-bf23-d1845c000000.jpg
+                caption: I use Green-API to send this message on story!
+                fileName: dcf81410-bdbc-4aed-bf23-d1845cd74754.jpg
+                jpegThumbnail: /9j/2wCEABALDA4MChAODQ4SERATGCgaGBYWGDEjJ
+                mimeType: image/jpeg
+                statusMessage: read
+                sendByApi: true
+          headers: {}
+      security: []
+  /waInstance{idInstance}/getIncomingStatuses/{apiTokenInstance}:
+    get:
+      summary: Получить входящие статусы
+      deprecated: false
+      description: Документация [GetIncomingStatuses](https://green-api.com/docs/api/statuses/GetIncomingStatuses/)
+      tags:
+      - Green API RU/Статусы
+      parameters:
+      - name: idInstance
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: apiTokenInstance
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: minutes
+        in: query
+        description: ''
+        required: true
+        example: '1440'
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              properties: {}
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties: {}
+              example:
+              - type: incoming
+                idMessage: 1E1A12D337F2BFA5FC0000000000000
+                timestamp: 1710232595
+                typeMessage: extendedTextMessage
+                chatId: 70000000001@c.us
+                textMessage: Прекрасное утро!
+                extendedTextMessage:
+                  text: Прекрасное утро!
+                  backgroundColor: '#228B22'
+                  font: SANS_SERIF
+                senderId: 70000000001@c.us
+                senderName: Николай
+                senderContactName: Коля
+              - type: incoming
+                idMessage: 38E322274FDEBA56047000000000000
+                timestamp: 1710232636
+                typeMessage: imageMessage
+                chatId: 70000000001@c.us
+                downloadUrl: https://sw-media.storage.yandexcloud.net/1101000000/dcf81410-bdbc-4aed-bf23-d1845c000000.jpg
+                caption: Прекрасное утро!
+                fileName: dcf81410-bdbc-4aed-bf23-d1845cd74754.jpg
+                jpegThumbnail: /9j/2wCEABALDA4MChAODQ4SERATGCgaGBYWGDEjJ
+                mimeType: image/jpeg
+                senderId: 70000000001@c.us
+                senderName: Николай
+                senderContactName: Коля
+          headers: {}
+      security: []
+  /waInstance{idInstance}/deleteStatus/{apiTokenInstance}:
+    post:
+      summary: Удалить статус
+      deprecated: false
+      description: Документация [DeleteStatus](https://green-api.com/docs/api/statuses/DeleteStatus/)
+      tags:
+      - Green API RU/Статусы
+      parameters:
+      - name: idInstance
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: apiTokenInstance
+        in: path
+        required: true
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                idMessage:
+                  type: string
+              required:
+              - idMessage
+            example:
+              idMessage: BAE51DE78D6E986B
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties: {}
+              example: //Тело ответа пустое. При успехе ответ сервера 200.
+          headers: {}
+      security: []
+  /waInstance{idInstance}/readChat/{apiTokenInstance}:
+    post:
+      summary: Отметить чат прочитанным
+      deprecated: false
+      description: Документация [ReadChat](https://green-api.com/docs/api/marks/ReadChat/)
+      tags:
+      - Green API RU/Отметка прочтения
+      parameters:
+      - name: idInstance
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: apiTokenInstance
+        in: path
+        required: true
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                chatId:
+                  type: string
+              required:
+              - chatId
+            example:
+              chatId: 79001234567@c.us
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  setRead:
+                    type: boolean
+                required:
+                - setRead
+              example:
+                setRead: true
+          headers: {}
+      security: []
+  /waInstance{idInstance}/checkWhatsapp/{apiTokenInstance}:
+    post:
+      summary: Проверить наличие WhatsApp
+      deprecated: false
+      description: Документация [CheckWhatsapp](https://green-api.com/docs/api/service/CheckWhatsapp/)
+      tags:
+      - Green API RU/Сервисные методы
+      parameters:
+      - name: idInstance
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: apiTokenInstance
+        in: path
+        required: true
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                phoneNumber:
+                  type: integer
+              required:
+              - phoneNumber
+            example:
+              phoneNumber: 79632232293
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  existsWhatsapp:
+                    type: boolean
+                  chatId:
+                    type: string
+                    description: Идентификатор чата, приходит в формате @lid
+                  phoneNumber:
+                    type: string
+                    description: Телефон строкой вида 79999999999@c.us
+                required:
+                - existsWhatsapp
+              example:
+                existsWhatsapp: true
+          headers: {}
+      security: []
+  /waInstance{idInstance}/getAvatar/{apiTokenInstance}:
+    post:
+      summary: Получить аватар группы
+      deprecated: false
+      description: Документация [GetAvatar](https://green-api.com/docs/api/service/GetAvatar/)
+      tags:
+      - Green API RU/Сервисные методы
+      parameters:
+      - name: idInstance
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: apiTokenInstance
+        in: path
+        required: true
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                chatId:
+                  type: string
+              required:
+              - chatId
+            example:
+              chatId: 79001234567-1581234048@g.us
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  urlAvatar:
+                    type: string
+                  available:
+                    type: boolean
+                required:
+                - urlAvatar
+                - available
+              example:
+                urlAvatar: https://pps.whatsapp.net/v/t61.24694-24/4273448_2936578865433234872_5963139254683975433_n.jpg?ccb=11-4&oh=01_AdT76ECQgH2xpzu0Kt8GO3c8j7ChbnBK-G7796uIHdoE3g&oe=66041D5F&_nc_sid=e6ed6c&_nc_cat=104
+                available: true
+          headers: {}
+      security: []
+  /waInstance{idInstance}/getContacts/{apiTokenInstance}:
+    get:
+      summary: Получить контакты
+      deprecated: false
+      description: Документация [GetContacts](https://green-api.com/docs/api/service/GetContacts/)
+      tags:
+      - Green API RU/Сервисные методы
+      parameters:
+      - name: idInstance
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: apiTokenInstance
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    id:
+                      type: string
+                    name:
+                      type: string
+                    contactName:
+                      type: string
+                    type:
+                      type: string
+                    lid:
+                      type: string
+                      description: Внутренний идентификатор собеседника WhatsApp (@lid)
+                  required:
+                  - id
+                  - name
+                  - contactName
+                  - type
+              example:
+              - id: 11001234567@c.us
+                name: Иван Петров
+                contactName: Иван Петоров Работа
+                type: user
+              - id: 79001234568@c.us
+                name: Люся Сидорова
+                contactName: Люся Сидорова кружок шитья
+                type: user
+              - id: 79001234569-1479621234@g.us
+                name: Моя группа
+                type: group
+          headers: {}
+      security: []
+  /waInstance{idInstance}/GetContactInfo/{apiTokenInstance}:
+    post:
+      summary: Получить инфо контакта
+      deprecated: false
+      description: Документация [GetContactInfo](https://green-api.com/docs/api/service/GetContactInfo/)
+      tags:
+      - Green API RU/Сервисные методы
+      parameters:
+      - name: idInstance
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: apiTokenInstance
+        in: path
+        required: true
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                chatId:
+                  type: string
+              required:
+              - chatId
+            example:
+              chatId: 71234567890@c.us
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  avatar:
+                    type: string
+                  name:
+                    type: string
+                  contactName:
+                    type: string
+                  email:
+                    type: string
+                  category:
+                    type: string
+                  description:
+                    type: string
+                  products:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        id:
+                          type: string
+                        imageUrls:
+                          type: object
+                          properties:
+                            requested:
+                              type: string
+                            original:
+                              type: string
+                          required:
+                          - requested
+                          - original
+                        reviewStatus:
+                          type: object
+                          properties:
+                            whatsapp:
+                              type: string
+                          required:
+                          - whatsapp
+                        availability:
+                          type: string
+                        name:
+                          type: string
+                        description:
+                          type: string
+                        price:
+                          type: 'null'
+                        isHidden:
+                          type: boolean
+                      required:
+                      - id
+                      - imageUrls
+                      - reviewStatus
+                      - availability
+                      - name
+                      - price
+                      - isHidden
+                  chatId:
+                    type: string
+                  lastSeen:
+                    type: 'null'
+                  isArchive:
+                    type: boolean
+                  isDisappearing:
+                    type: boolean
+                  isMute:
+                    type: boolean
+                  messageExpiration:
+                    type: integer
+                  muteExpiration:
+                    type: 'null'
+                  isBusiness:
+                    type: boolean
+                  phoneNumber:
+                    type: string
+                    description: Телефон строкой; WhatsApp отдаёт пустую строку
+                required:
+                - avatar
+                - name
+                - contactName
+                - email
+                - category
+                - description
+                - products
+                - chatId
+                - lastSeen
+                - isArchive
+                - isDisappearing
+                - isMute
+                - messageExpiration
+                - muteExpiration
+                - isBusiness
+              example:
+                avatar: https://pps.whatsapp.net/v/t61.24694-24/24_1349471992200940_2091838963901201896_n.jpg?ccb=11-4&oh=01_AVzZilQn10nj9M9cfQV4PW5dgdXOkiOuD_jCqP2MCXIpyA
+                name: Dealer
+                contactName: Dealer
+                email: 24service@tt.tt
+                category: Automotive Dealership
+                description: Официальный сервис
+                products:
+                - id: '42079728159'
+                  imageUrls:
+                    requested: https://mmg.whatsapp.net/v/t45.5328-4/263329037_6625110154227932_2879714823340281709_n.jpg?stp=dst-jpg_p100x100&ccb=1-7&_nc_sid=c48759&_nc_ohc=NKICbZlqfPMAX9077mo&_nc_ad=z-m&_nc_cid=0&_nc_ht=mmg.whatsapp.net&oh=01_AVwYzx7CckCFf8F8xIIZ5m2AGdeC8YTnLyd29
+                    original: https://mmg.whatsapp.net/v/t45.5328-4/263329037_6625110154227932_2879714823340281709_n.jpg?ccb=1-7&_nc_sid=c48759&_nc_ohc=NKICbZlqfPMAX9077mo&_nc_ad=z-m&_nc_cid=0&_nc_ht=mmg.whatsapp.net&oh=01_AVzn_O9azpKNRs1iPId0TQkGYk4D7HZFSQMeobvRiR
+                  reviewStatus:
+                    whatsapp: APPROVED
+                  availability: in stock
+                  name: Замена
+                  description: От 1000 р.
+                  price: null
+                  isHidden: false
+                - id: '3545870328871389'
+                  imageUrls:
+                    requested: https://mmg.whatsapp.net/v/t45.5328-4/261250418_4513761695371199_1710541959703469822_n.jpg?stp=dst-jpg_p100x100&ccb=1-7&_nc_sid=c48759&_nc_ohc=eps8lAw2_3MAX_mWW8K&_nc_ad=z-m&_nc_cid=0&_nc_ht=mmg.whatsapp.net&oh=01_AVxT3HnbR04qKZJSOeK4d8p-noZokqly9QbpYFK-c_8kSA&oe
+                    original: https://mmg.whatsapp.net/v/t45.5328-4/261250418_4513761695371199_1710541959703469822_n.jpg?ccb=1-7&_nc_sid=c48759&_nc_ohc=eps8lAw2_3MAX_mWW8K&_nc_ad=z-m&_nc_cid=0&_nc_ht=mmg.whatsapp.net&oh=01_AVx2wTCmzof0BoZDmIUpD328CtpJmlvEXGdVzew&o
+                  reviewStatus:
+                    whatsapp: APPROVED
+                  availability: in stock
+                  name: Техническое обслуживание
+                  price: null
+                  isHidden: false
+                chatId: 71234567890@c.us
+                lastSeen: null
+                isArchive: false
+                isDisappearing: false
+                isMute: false
+                messageExpiration: 0
+                muteExpiration: null
+                isBusiness: true
+          headers: {}
+      security: []
+  /waInstance{idInstance}/getChats/{apiTokenInstance}:
+    get:
+      summary: Получить чаты
+      deprecated: false
+      description: Документация [GetChats](https://green-api.com/docs/api/service/GetChats/)
+      tags:
+      - Green API RU/Сервисные методы
+      parameters:
+      - name: idInstance
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: apiTokenInstance
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    id:
+                      type: string
+                    name:
+                      type: string
+                    contactName:
+                      type: string
+                    type:
+                      type: string
+                    unreadCount:
+                      type: number
+                  required:
+                  - id
+                  - name
+                  - contactName
+                  - type
+                  - unreadCount
+              example: "[\n    {\n        \"archive\": false,\n        \"id\": \"79876543210@c.us\",\n        \"ephemeralExpiration\": 0,\n        \"ephemeralSettingTimestamp\": 0,\n        \"name\": \"\
+                Иван Петров\",\n        \"type\": \"user\"\n        \"unreadCount\": 5\n    },\n    {\n        \"archive\": false,\n        \"id\": \"79001234567@c.us\",\n        \"ephemeralExpiration\"\
+                : 0,\n        \"ephemeralSettingTimestamp\": 0,\n        \"name\": \"Люся Сидорова\",\n        \"type\": \"user\"\n        \"unreadCount\": 0\n    },\n    {\n        \"archive\": false,\n\
+                \        \"id\": \"79001234567-1479621234@g.us\",\n        \"ephemeralExpiration\": 0,\n        \"ephemeralSettingTimestamp\": 0,\n        \"name\": \"Моя группа\",\n        \"type\": \"\
+                group\"\n        \"unreadCount\": 1\n    }\n]"
+          headers: {}
+      security: []
+  /waInstance{idInstance}/editMessage/{apiTokenInstance}:
+    post:
+      summary: Редактировать сообщение
+      deprecated: false
+      description: 'Метод редактирует сообщение в чате.
+
+
+        Для отображения отредактированных сообщений в журнале необходимо включить вебхук "editedMessageWebhook": "yes" через метод [setSettings](https://green-api.com/docs/api/account/SetSettings/).
+
+
+        Документация [EditMessage](https://green-api.com/docs/api/service/EditMessage/)'
+      tags:
+      - Green API RU/Сервисные методы
+      parameters:
+      - name: idInstance
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: apiTokenInstance
+        in: path
+        required: true
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                chatId:
+                  type: string
+                idMessage:
+                  type: string
+                message:
+                  type: string
+              required:
+              - chatId
+              - idMessage
+              - message
+            example:
+              chatId: 79123456789@c.us
+              idMessage: BAE5F4886F6F2D05
+              message: I use Green-API to send this message to you!
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  idMessage:
+                    type: string
+                required:
+                - idMessage
+              example:
+                idMessage: BAE5367237E13A87
+          headers: {}
+      security: []
+  /waInstance{idInstance}/deleteMessage/{apiTokenInstance}:
+    post:
+      summary: Удалить сообщение
+      deprecated: false
+      description: 'Для отображения удаленных сообщений в журнале необходимо включить вебхук "deletedMessageWebhook": "yes" через метод [setSettings](https://green-api.com/docs/api/account/SetSettings/).
+
+
+        Документация [deleteMessage](https://green-api.com/docs/api/service/deleteMessage/)'
+      tags:
+      - Green API RU/Сервисные методы
+      parameters:
+      - name: idInstance
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: apiTokenInstance
+        in: path
+        required: true
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                chatId:
+                  type: string
+                idMessage:
+                  type: string
+                onlySenderDelete:
+                  type: boolean
+              required:
+              - chatId
+              - idMessage
+              - onlySenderDelete
+            example:
+              chatId: 79123456789@c.us
+              idMessage: BAE5367237E13A87
+              onlySenderDelete: false
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties: {}
+              example: //Тело ответа пустое. При успехе ответ сервера 200
+          headers: {}
+      security: []
+  /waInstance{idInstance}/archiveChat/{apiTokenInstance}:
+    post:
+      summary: Архивировать чат
+      deprecated: false
+      description: Документация [archiveChat](https://green-api.com/docs/api/service/archiveChat/)
+      tags:
+      - Green API RU/Сервисные методы
+      parameters:
+      - name: idInstance
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: apiTokenInstance
+        in: path
+        required: true
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                chatId:
+                  type: string
+              required:
+              - chatId
+            example:
+              chatId: 7123456789@c.us
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties: {}
+              example: //Тело ответа пустое. При успехе ответ сервера 200.
+          headers: {}
+      security: []
+  /waInstance{idInstance}/unarchiveChat/{apiTokenInstance}:
+    post:
+      summary: Разархивировать чат
+      deprecated: false
+      description: Документация [unarchiveChat](https://green-api.com/docs/api/service/unarchiveChat/)
+      tags:
+      - Green API RU/Сервисные методы
+      parameters:
+      - name: idInstance
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: apiTokenInstance
+        in: path
+        required: true
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                chatId:
+                  type: string
+              required:
+              - chatId
+            example:
+              chatId: 7123456789@c.us
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties: {}
+              example: //Тело ответа пустое. При успехе ответ сервера 200.
+          headers: {}
+      security: []
+  /waInstance{idInstance}/setDisappearingChat/{apiTokenInstance}:
+    post:
+      summary: Изменить настройки исчезающих сообщений чата
+      deprecated: false
+      description: Документация [setDisappearingChat](https://green-api.com/docs/api/service/SetDisappearingChat/)
+      tags:
+      - Green API RU/Сервисные методы
+      parameters:
+      - name: idInstance
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: apiTokenInstance
+        in: path
+        required: true
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                chatId:
+                  type: string
+                ephemeralExpiration:
+                  type: integer
+              required:
+              - chatId
+              - ephemeralExpiration
+            example:
+              chatId: 71234567890@c.us
+              ephemeralExpiration: 0
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  chatId:
+                    type: string
+                  disappearingMessagesInChat:
+                    type: boolean
+                  ephemeralExpiration:
+                    type: integer
+                required:
+                - chatId
+                - disappearingMessagesInChat
+                - ephemeralExpiration
+              example:
+                chatId: 712345678910@c.us
+                disappearingMessagesInChat: false
+                ephemeralExpiration: 0
+          headers: {}
+      security: []
+  /waInstance{idInstance}/sendTyping/{apiTokenInstance}:
+    post:
+      summary: Отправить уведомление записи аудио
+      deprecated: false
+      description: Документация [SendTyping](https://green-api.com/docs/api/service/SendTyping)
+      tags:
+      - Green API RU/Сервисные методы
+      parameters:
+      - name: idInstance
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: apiTokenInstance
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: User-Agent
+        in: header
+        description: ''
+        required: true
+        example: GREEN-API_POSTMAN/1.0
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                chatId:
+                  type: string
+                typingTime:
+                  type: integer
+                typingType:
+                  type: string
+              required:
+              - chatId
+              - typingTime
+              - typingType
+            example: "{\r\n    \"chatId\": \"71234567890@c.us\",\r\n    \"typingTime\": 5000, // [миллисекунды]. Время ограничено значением от 1 до 20 секунд. Если поле отсутствует, уведомление будет длиться\
+              \ 1 секунду.\r\n    \"typingType\": \"recording\" // Значение может быть: \"recording\" (отправка голосового сообщения). Если поле отсутствует, будет отправляться текстовое сообщение."
+      responses:
+        '200':
+          description: ''
+          content:
+            application/octet-stream:
+              schema:
+                type: object
+                properties: {}
+          headers: {}
+      security: []
+  /waInstance{idInstance}/sendReaction/{apiTokenInstance}:
+    post:
+      summary: Отправить реакцию
+      deprecated: false
+      description: Документация [SendReaction](https://green-api.com/docs/api/service/SendReaction)
+      tags:
+      - Green API RU/Сервисные методы
+      parameters:
+      - name: idInstance
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: apiTokenInstance
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: User-Agent
+        in: header
+        description: ''
+        required: true
+        example: GREEN-API_POSTMAN/1.0
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                chatId:
+                  type: string
+                idMessage:
+                  type: string
+                reaction:
+                  type: string
+              required:
+              - chatId
+              - idMessage
+            example:
+              chatId: 71234567890@c.us
+              idMessage: 3EB0C767D097B7C7C030
+              reaction: ❤️
+      responses:
+        '200':
+          description: ''
+          content:
+            application/octet-stream:
+              schema:
+                type: object
+                properties: {}
+              example: "{\r\n    \"idMessage\": \"3EB0C767D097B7C7C030\"\r\n}\r\n"
+          headers: {}
+      security: []
+  /waInstance{idInstance}/getAllowedReactions/{apiTokenInstance}:
+    post:
+      summary: Получить список доступных реакций
+      deprecated: false
+      description: Документация [getAllowedReactions](https://greenapi.com/en/docs/api/service/getAllowedReactions/)
+      tags:
+      - Green API RU/Сервисные методы
+      parameters:
+      - name: idInstance
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: apiTokenInstance
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: User-Agent
+        in: header
+        description: ''
+        required: false
+        example: GREEN-API_POSTMAN/1.0
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                chatId:
+                  type: string
+              required:
+              - chatId
+            example:
+              chatId: 120363043968066561@g.us
+        required: true
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  reactions:
+                    type: array
+                    items:
+                      type: object
+                      properties: {}
+                required:
+                - reactions
+              example:
+                reactions:
+                  quick:
+                  - reaction: ❤
+                    unicode: \u2764
+                  - reaction: 👍
+                    unicode: \uD83D\uDC4D
+                  - reaction: 👎
+                    unicode: \uD83D\uDC4E
+                  - reaction: 🔥
+                    unicode: \uD83D\uDD25
+                  - reaction: 🥰
+                    unicode: \uD83E\uDD70
+                  - reaction: 👏
+                    unicode: \uD83D\uDC4F
+                  default:
+                  - reaction: ❤
+                    unicode: \u2764
+                  - reaction: 👍
+                    unicode: \uD83D\uDC4D
+                  - reaction: 👎
+                    unicode: \uD83D\uDC4E
+                  - reaction: 🔥
+                    unicode: \uD83D\uDD25
+                  - reaction: 🤷‍♂
+                    unicode: \uD83E\uDD37\u200D\u2642
+                  - reaction: 🤷
+                    unicode: \uD83E\uDD37
+                  - reaction: 🤷‍♀
+                    unicode: \uD83E\uDD37\u200D\u2640
+                  - reaction: 😡
+                    unicode: \uD83D\uDE21
+                  animalsNature: []
+                  foodDrink: []
+                  activity: []
+                  travelPlaces: []
+                  objects: []
+                  symbols: []
+                  flags: []
+                  custom: []
+          headers: {}
+      security: []
+  /waInstance{idInstance}/addContact/{apiTokenInstance}:
+    post:
+      summary: Добавить контакт
+      deprecated: false
+      description: Документация [AddContact](https://green-api.com/docs/api/contacts/AddContact/)
+      tags:
+      - Green API RU/Контакты
+      parameters:
+      - name: idInstance
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: apiTokenInstance
+        in: path
+        required: true
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                chatId:
+                  type: string
+                firstName:
+                  type: string
+                lastName:
+                  type: string
+                saveInAddressbook:
+                  type: boolean
+              required:
+              - chatId
+              - firstName
+              - lastName
+              - saveInAddressbook
+            example:
+              chatId: 79876543210@c.us
+              firstName: Иван
+              lastName: Царевич
+              saveInAddressbook: true
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  addContact:
+                    type: boolean
+                required:
+                - addContact
+              example:
+                addContact: true
+      security: []
+  /waInstance{idInstance}/editContact/{apiTokenInstance}:
+    post:
+      summary: Редактировать контакт
+      deprecated: false
+      description: Документация [EditContact](https://green-api.com/docs/api/contacts/EditContact/)
+      tags:
+      - Green API RU/Контакты
+      parameters:
+      - name: idInstance
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: apiTokenInstance
+        in: path
+        required: true
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                chatId:
+                  type: string
+                firstName:
+                  type: string
+                lastName:
+                  type: string
+                saveInAddressbook:
+                  type: boolean
+              required:
+              - chatId
+              - firstName
+              - lastName
+              - saveInAddressbook
+            example:
+              chatId: 79876543210@c.us
+              firstName: Иван
+              lastName: Царевич
+              saveInAddressbook: true
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  editContact:
+                    type: boolean
+                required:
+                - editContact
+              example:
+                editContact: true
+      security: []
+  /waInstance{idInstance}/deleteContact/{apiTokenInstance}:
+    post:
+      summary: Удалить контакт
+      deprecated: false
+      description: Документация [DeleteContact](https://green-api.com/docs/api/contacts/DeleteContact/)
+      tags:
+      - Green API RU/Контакты
+      parameters:
+      - name: idInstance
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: apiTokenInstance
+        in: path
+        required: true
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                chatId:
+                  type: string
+              required:
+              - chatId
+            example:
+              chatId: 79876543210@c.us
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  deleteContact:
+                    type: boolean
+                required:
+                - deleteContact
+              example:
+                deleteContact: true
+      security: []
+  /waInstance{idInstance}/createProduct/{apiTokenInstance}:
+    post:
+      summary: Создать товар
+      deprecated: false
+      description: Documentation [createProduct](https://green-api.com/docs/api/catalog/CreateProduct/)
+      tags:
+      - Green API RU/Каталоги
+      parameters:
+      - name: idInstance
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: apiTokenInstance
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: User-Agent
+        in: header
+        description: ''
+        required: true
+        example: GREEN-API_POSTMAN/1.0
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                countryCode:
+                  type: string
+                currency:
+                  type: string
+                price:
+                  type: string
+                description:
+                  type: string
+                retailerId:
+                  type: string
+                url:
+                  type: string
+                imageUrl:
+                  type: string
+                isHidden:
+                  type: boolean
+              required:
+              - name
+              - countryCode
+              - currency
+              - price
+              - description
+              - retailerId
+              - url
+              - imageUrl
+              - isHidden
+            example:
+              name: My product
+              countryCode: KZ
+              currency: USD
+              price: '10'
+              description: Product description
+              retailerId: '123'
+              url: https://example.com/product
+              imageUrl: https://example.com/image.jpg
+              isHidden: false
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  productId:
+                    type: string
+                required:
+                - productId
+              example:
+                productId: '26740202448981335'
+          headers: {}
+      security: []
+  /waInstance{idInstance}/deleteProduct/{apiTokenInstance}:
+    post:
+      summary: Удалить товары
+      deprecated: false
+      description: Documentation [deleteProduct](https://green-api.com/docs/api/catalog/DeleteProduct/)
+      tags:
+      - Green API RU/Каталоги
+      parameters:
+      - name: idInstance
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: apiTokenInstance
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: User-Agent
+        in: header
+        description: ''
+        required: true
+        example: GREEN-API_POSTMAN/1.0
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                productIds:
+                  type: array
+                  items:
+                    type: string
+              required:
+              - productIds
+            example:
+              productIds:
+              - '6453048211460719'
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  deleted:
+                    type: boolean
+                  deletedProductIds:
+                    type: array
+                    items:
+                      type: string
+                required:
+                - deleted
+                - deletedProductIds
+              example:
+                deleted: true
+                deletedProductIds:
+                - '6453048211460719'
+          headers: {}
+      security: []
+  /waInstance{idInstance}/editProduct/{apiTokenInstance}:
+    post:
+      summary: Редактировать товар
+      deprecated: false
+      description: Documentation [editProduct](https://green-api.com/docs/api/catalog/EditProduct/)
+      tags:
+      - Green API RU/Каталоги
+      parameters:
+      - name: idInstance
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: apiTokenInstance
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: User-Agent
+        in: header
+        description: ''
+        required: true
+        example: GREEN-API_POSTMAN/1.0
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                productId:
+                  type: string
+                name:
+                  type: string
+                countryCode:
+                  type: string
+                currency:
+                  type: string
+                price:
+                  type: string
+                description:
+                  type: string
+                retailerId:
+                  type: string
+                url:
+                  type: string
+                imageUrl:
+                  type: string
+                isHidden:
+                  type: boolean
+              required:
+              - productId
+              - name
+              - countryCode
+              - currency
+              - price
+              - description
+              - retailerId
+              - url
+              - imageUrl
+              - isHidden
+            example:
+              productId: '6453048211460719'
+              name: Updated product
+              countryCode: KZ
+              currency: USD
+              price: '15'
+              description: Updated description
+              retailerId: '123'
+              url: https://example.com/product
+              imageUrl: https://example.com/image.jpg
+              isHidden: false
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  edited:
+                    type: boolean
+                  productId:
+                    type: string
+                required:
+                - edited
+                - productId
+              example:
+                edited: true
+                productId: '26740202448981335'
+          headers: {}
+      security: []
+  /waInstance{idInstance}/getProducts/{apiTokenInstance}:
+    post:
+      summary: Получить товары
+      deprecated: false
+      description: Документация [getProducts](https://green-api.com/docs/api/catalog/GetProducts/)
+      tags:
+      - Green API RU/Каталоги
+      parameters:
+      - name: idInstance
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: apiTokenInstance
+        in: path
+        required: true
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                chatId:
+                  type: string
+              required:
+              - chatId
+            example:
+              chatId: 71234567890@c.us
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    availability:
+                      type: string
+                    belongs_to:
+                      type: 'null'
+                    compliance_category:
+                      type: 'null'
+                    compliance_info:
+                      type: 'null'
+                    currency:
+                      type: string
+                    description:
+                      type: string
+                    id:
+                      type: string
+                    is_hidden:
+                      type: string
+                    is_sanctioned:
+                      type: boolean
+                    max_available:
+                      type: integer
+                    media:
+                      type: object
+                      properties:
+                        images:
+                          type: array
+                          items:
+                            type: object
+                            properties:
+                              id:
+                                type: string
+                              original_image_url:
+                                type: string
+                              request_image_url:
+                                type: string
+                        videos:
+                          type: array
+                          items: {}
+                      required:
+                      - images
+                      - videos
+                    name:
+                      type: string
+                    price:
+                      type: string
+                    retailer_id:
+                      type: 'null'
+                    sale_price:
+                      type: object
+                      properties:
+                        end_date:
+                          type: 'null'
+                        price:
+                          type: string
+                        start_date:
+                          type: 'null'
+                      required:
+                      - end_date
+                      - price
+                      - start_date
+                    status:
+                      type: 'null'
+                    status_info:
+                      type: object
+                      properties:
+                        can_appeal:
+                          type: string
+                        status:
+                          type: string
+                      required:
+                      - can_appeal
+                      - status
+                    url:
+                      type: 'null'
+                    shimmed_url:
+                      type: 'null'
+                    variant_info:
+                      type: 'null'
+              example:
+              - availability: IN_STOCK
+                belongs_to: null
+                compliance_category: null
+                compliance_info: null
+                currency: KZT
+                description: desc
+                id: '35942265886726452'
+                is_hidden: 'FALSE'
+                is_sanctioned: false
+                max_available: 99
+                media:
+                  images:
+                  - id: '1874733970202979'
+                    original_image_url: https://media.ftse3-2.fna.whatsapp.net/v/t45.5328-4/706101139_1874778973436312_7914423908899518838_n.jpg?ccb=1-7&_nc_sid=657aed&_nc_ohc=V03leeC9gAwQ7kNvwH3LLFJ&_nc_oc=AdpZd4hNbJGrwEgsMnPv9iH7rWei298I973eP9twusLCkLVVuUD533eDMkl9w6TfJS8&_nc_zt=23&_nc_ht=media.ftse3-2.fna.whatsapp.net&_nc_gid=KANyyKDXg5fQ7U_tXV867g&_nc_ss=7344e&oh=01_Q5Aa4gHxqWAetVeaORRSXFKTUfYOi6kwq6h99EnbLndD-TYzIA&oe=6A1A2A39
+                    request_image_url: https://media.ftse3-2.fna.whatsapp.net/v/t45.5328-4/706101139_1874778973436312_7914423908899518838_n.jpg?ccb=1-7&_nc_sid=657aed&_nc_ohc=V03leeC9gAwQ7kNvwH3LLFJ&_nc_oc=AdpZd4hNbJGrwEgsMnPv9iH7rWei298I973eP9twusLCkLVVuUD533eDMkl9w6TfJS8&_nc_zt=23&_nc_ht=media.ftse3-2.fna.whatsapp.net&_nc_gid=KANyyKDXg5fQ7U_tXV867g&_nc_ss=7344e&oh=01_Q5Aa4gHxqWAetVeaORRSXFKTUfYOi6kwq6h99EnbLndD-TYzIA&oe=6A1A2A39
+                  videos: []
+                name: Instance
+                price: '4900000'
+                retailer_id: null
+                sale_price:
+                  end_date: null
+                  price: '4800000'
+                  start_date: null
+                status: null
+                status_info:
+                  can_appeal: 'true'
+                  status: NO_REVIEW
+                url: null
+                shimmed_url: null
+                variant_info: null
+          headers: {}
+      security: []
+  /waInstance{idInstance}/getProduct/{apiTokenInstance}:
+    post:
+      summary: Получить товар
+      deprecated: false
+      description: Документация [getProduct](https://green-api.com/docs/api/catalog/GetProduct/)
+      tags:
+      - Green API RU/Каталоги
+      parameters:
+      - name: idInstance
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: apiTokenInstance
+        in: path
+        required: true
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                chatId:
+                  type: string
+                productId:
+                  type: string
+              required:
+              - chatId
+              - productId
+            example:
+              chatId: 71234567890@c.us
+              productId: '35942265886726452'
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  availability:
+                    type: string
+                  belongs_to:
+                    type: 'null'
+                  compliance_category:
+                    type: 'null'
+                  compliance_info:
+                    type: 'null'
+                  currency:
+                    type: string
+                  description:
+                    type: string
+                  id:
+                    type: string
+                  is_hidden:
+                    type: string
+                  is_sanctioned:
+                    type: boolean
+                  max_available:
+                    type: integer
+                  media:
+                    type: object
+                    properties:
+                      images:
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            id:
+                              type: string
+                            original_image_url:
+                              type: string
+                            request_image_url:
+                              type: string
+                      videos:
+                        type: array
+                        items: {}
+                    required:
+                    - images
+                    - videos
+                  name:
+                    type: string
+                  price:
+                    type: string
+                  retailer_id:
+                    type: 'null'
+                  sale_price:
+                    type: object
+                    properties:
+                      end_date:
+                        type: 'null'
+                      price:
+                        type: string
+                      start_date:
+                        type: 'null'
+                    required:
+                    - end_date
+                    - price
+                    - start_date
+                  status:
+                    type: 'null'
+                  status_info:
+                    type: object
+                    properties:
+                      can_appeal:
+                        type: string
+                      status:
+                        type: string
+                    required:
+                    - can_appeal
+                    - status
+                  url:
+                    type: 'null'
+                  shimmed_url:
+                    type: 'null'
+                  variant_info:
+                    type: 'null'
+                required:
+                - availability
+                - belongs_to
+                - compliance_category
+                - compliance_info
+                - currency
+                - description
+                - id
+                - is_hidden
+                - is_sanctioned
+                - max_available
+                - media
+                - name
+                - price
+                - retailer_id
+                - sale_price
+                - status
+                - status_info
+                - url
+                - shimmed_url
+                - variant_info
+              example:
+                availability: IN_STOCK
+                belongs_to: null
+                compliance_category: null
+                compliance_info: null
+                currency: KZT
+                description: desc
+                id: '35942265886726452'
+                is_hidden: 'FALSE'
+                is_sanctioned: false
+                max_available: 99
+                media:
+                  images:
+                  - id: '1874733970202979'
+                    original_image_url: https://media.ftse3-2.fna.whatsapp.net/v/t45.5328-4/706101139_1874778973436312_7914423908899518838_n.jpg?ccb=1-7&_nc_sid=657aed&_nc_ohc=V03leeC9gAwQ7kNvwH3LLFJ&_nc_oc=AdpZd4hNbJGrwEgsMnPv9iH7rWei298I973eP9twusLCkLVVuUD533eDMkl9w6TfJS8&_nc_zt=23&_nc_ht=media.ftse3-2.fna.whatsapp.net&_nc_gid=KANyyKDXg5fQ7U_tXV867g&_nc_ss=7344e&oh=01_Q5Aa4gHxqWAetVeaORRSXFKTUfYOi6kwq6h99EnbLndD-TYzIA&oe=6A1A2A39
+                    request_image_url: https://media.ftse3-2.fna.whatsapp.net/v/t45.5328-4/706101139_1874778973436312_7914423908899518838_n.jpg?ccb=1-7&_nc_sid=657aed&_nc_ohc=V03leeC9gAwQ7kNvwH3LLFJ&_nc_oc=AdpZd4hNbJGrwEgsMnPv9iH7rWei298I973eP9twusLCkLVVuUD533eDMkl9w6TfJS8&_nc_zt=23&_nc_ht=media.ftse3-2.fna.whatsapp.net&_nc_gid=KANyyKDXg5fQ7U_tXV867g&_nc_ss=7344e&oh=01_Q5Aa4gHxqWAetVeaORRSXFKTUfYOi6kwq6h99EnbLndD-TYzIA&oe=6A1A2A39
+                  videos: []
+                name: Instance
+                price: '4900000'
+                retailer_id: null
+                sale_price:
+                  end_date: null
+                  price: '4800000'
+                  start_date: null
+                status: null
+                status_info:
+                  can_appeal: 'true'
+                  status: NO_REVIEW
+                url: null
+                shimmed_url: null
+                variant_info: null
+          headers: {}
+      security: []
+  /waInstance{idInstance}/sendProduct/{apiTokenInstance}:
+    post:
+      summary: Отправить товар
+      deprecated: false
+      description: Documentation [sendProduct](https://green-api.com/docs/api/catalog/SendProduct/)
+      tags:
+      - Green API RU/Каталоги
+      parameters:
+      - name: idInstance
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: apiTokenInstance
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: User-Agent
+        in: header
+        description: ''
+        required: true
+        example: GREEN-API_POSTMAN/1.0
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                chatId:
+                  type: string
+                productId:
+                  type: string
+                quotedMessageId:
+                  type: string
+                archive:
+                  type: boolean
+                typingTime:
+                  type: integer
+              required:
+              - chatId
+              - productId
+              - quotedMessageId
+              - archive
+              - typingTime
+            example:
+              chatId: 71234567890@c.us
+              productId: '6453048211460719'
+              quotedMessageId: ''
+              archive: false
+              typingTime: 5000
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  idMessage:
+                    type: string
+                required:
+                - idMessage
+              example:
+                idMessage: 3EB0C767D097B7C7C030
+          headers: {}
+      security: []
+  /waInstance{idInstance}/sendOrder/{apiTokenInstance}:
+    post:
+      summary: Отправить заказ
+      deprecated: false
+      description: Documentation [sendOrder](https://green-api.com/docs/api/catalog/SendOrder/)
+      tags:
+      - Green API RU/Каталоги
+      parameters:
+      - name: idInstance
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: apiTokenInstance
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: User-Agent
+        in: header
+        description: ''
+        required: true
+        example: GREEN-API_POSTMAN/1.0
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                chatId:
+                  type: string
+                productIds:
+                  type: array
+                  items:
+                    type: string
+                quotedMessageId:
+                  type: string
+                archive:
+                  type: boolean
+                typingTime:
+                  type: integer
+              required:
+              - chatId
+              - productIds
+              - quotedMessageId
+              - archive
+              - typingTime
+            example:
+              chatId: 71234567890@c.us
+              productIds:
+              - '6453048211460719'
+              - '6453048211460720'
+              quotedMessageId: ''
+              archive: false
+              typingTime: 5000
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  idMessage:
+                    type: string
+                required:
+                - idMessage
+              example:
+                idMessage: 3EB0C767D097B7C7C030
+          headers: {}
+      security: []
+  /waInstance{idInstance}/getOrderDetails/{apiTokenInstance}:
+    post:
+      summary: Получить детали заказа
+      deprecated: false
+      description: Documentation [getOrderDetails](https://green-api.com/docs/api/catalog/GetOrderDetails/)
+      tags:
+      - Green API RU/Каталоги
+      parameters:
+      - name: idInstance
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: apiTokenInstance
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: User-Agent
+        in: header
+        description: ''
+        required: true
+        example: GREEN-API_POSTMAN/1.0
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                orderId:
+                  type: string
+                token:
+                  type: string
+                sellerJid:
+                  type: string
+              required:
+              - orderId
+              - token
+              - sellerJid
+            example:
+              orderId: '1292422363001382'
+              token: AeBD7tvosdPMN4rv276nLCiEHI+ce79oubkPDL7B8YXLOQ==
+              sellerJid: 71234567890@c.us
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  creation_time_stamp:
+                    type: integer
+                  products:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        id:
+                          type: string
+                        name:
+                          type: string
+                        price:
+                          type: string
+                        currency:
+                          type: string
+                        variant_info:
+                          type: object
+                          properties:
+                            variant_properties:
+                              type: array
+                              items: {}
+                          required:
+                          - variant_properties
+                        media:
+                          type: object
+                          properties:
+                            images:
+                              type: array
+                              items:
+                                type: object
+                                properties:
+                                  id:
+                                    type: string
+                                  request_image_url:
+                                    type: string
+                                required:
+                                - id
+                                - request_image_url
+                          required:
+                          - images
+                        quantity:
+                          type: integer
+                      required:
+                      - id
+                      - name
+                      - price
+                      - currency
+                      - variant_info
+                      - media
+                      - quantity
+                  price_details:
+                    type: object
+                    properties:
+                      subtotal_amount:
+                        type: integer
+                      currency:
+                        type: string
+                      total_amount:
+                        type: integer
+                    required:
+                    - subtotal_amount
+                    - currency
+                    - total_amount
+                required:
+                - creation_time_stamp
+                - products
+                - price_details
+              example:
+                creation_time_stamp: 1776746617
+                products:
+                - id: '2634205355534282'
+                  name: Handmade Ceramic Mug - Large+
+                  price: '95000'
+                  currency: KZT
+                  variant_info:
+                    variant_properties: []
+                  media:
+                    images:
+                    - id: '26756491040611445'
+                      request_image_url: https://mmg.whatsapp.net/v/t45.5328-4/675237262_26756491060611443_8394256521251251458_n.jpg?stp=dst-jpg_p110x80_tt6&ccb=1-7&_nc_sid=657aed&_nc_ohc=OR_UxF8HkhAQ7kNvwGT0Iz-&_nc_oc=AdoB9laMlKIU2Gkq8gMalfFEqG1gEqO-1qVuumBjOwQ7zYn8WuMh6Uri4TcLkvmZG4w&_nc_zt=23&_nc_ht=mmg.whatsapp.net&_nc_gid=lYlNvn2JD92bwcs5IHAfIA&_nc_ss=73120&oh=01_Q5Aa4QF3y2KR-dP2cBvLAT4KWB_m3aPQPqADaD0qWICzVtylTA&oe=69F616B9
+                  quantity: 1
+                - id: '2634205355534283'
+                  name: Cotton Tote Bag
+                  price: '45000'
+                  currency: KZT
+                  variant_info:
+                    variant_properties: []
+                  media:
+                    images:
+                    - id: '2160496049084268'
+                      request_image_url: https://mmg.whatsapp.net/v/t45.5328-4/676524068_2160352151417601_2654521592030185123_n.jpg?stp=dst-jpg_s168x128_tt6&ccb=1-7&_nc_sid=657aed&_nc_ohc=7WzR_hoP1PMQ7kNvwE1d3CE&_nc_oc=AdoKHhXc3dIEtlh8sz53WgF3HfMaVOC2fiv_QO84JN44ivMRTQucrGChOyLn25SUW5w&_nc_zt=23&_nc_ht=mmg.whatsapp.net&_nc_gid=lYlNvn2JD92bwcs5IHAfIA&_nc_ss=73120&oh=01_Q5Aa4QExm1SyZ1jirayxqlTiP6ggIojSHC1um9dMG2NJ8q7xkg&oe=69F5FD10
+                  quantity: 1
+                price_details:
+                  subtotal_amount: 140000
+                  currency: KZT
+                  total_amount: 140000
+          headers: {}
+      security: []
+  /waInstance{idInstance}/getCollections/{apiTokenInstance}:
+    post:
+      summary: Получить коллекции
+      deprecated: false
+      description: Документация [getCollections](https://green-api.com/docs/api/catalog/GetCollections/)
+      tags:
+      - Green API RU/Каталоги
+      parameters:
+      - name: idInstance
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: apiTokenInstance
+        in: path
+        required: true
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                chatId:
+                  type: string
+              required:
+              - chatId
+            example:
+              chatId: 71234567890@c.us
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  paging:
+                    type: object
+                    properties:
+                      after:
+                        type: string
+                    required:
+                    - after
+                  collections:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        id:
+                          type: string
+                        name:
+                          type: string
+                        status_info:
+                          type: 'null'
+                        products:
+                          type: array
+                          items:
+                            type: object
+                            properties:
+                              availability:
+                                type: string
+                              belongs_to:
+                                type: 'null'
+                              compliance_category:
+                                type: 'null'
+                              compliance_info:
+                                type: 'null'
+                              currency:
+                                type: string
+                              description:
+                                type: string
+                              id:
+                                type: string
+                              is_hidden:
+                                type: string
+                              is_sanctioned:
+                                type: boolean
+                              max_available:
+                                type: integer
+                              media:
+                                type: object
+                                properties:
+                                  images:
+                                    type: array
+                                    items:
+                                      type: object
+                                      properties:
+                                        id:
+                                          type: string
+                                        original_image_url:
+                                          type: string
+                                        request_image_url:
+                                          type: string
+                                  videos:
+                                    type: array
+                                    items: {}
+                                required:
+                                - images
+                                - videos
+                              name:
+                                type: string
+                              price:
+                                type: string
+                              retailer_id:
+                                type: 'null'
+                              sale_price:
+                                type: object
+                                properties:
+                                  end_date:
+                                    type: 'null'
+                                  price:
+                                    type: string
+                                  start_date:
+                                    type: 'null'
+                                required:
+                                - end_date
+                                - price
+                                - start_date
+                              status:
+                                type: 'null'
+                              status_info:
+                                type: object
+                                properties:
+                                  can_appeal:
+                                    type: string
+                                  status:
+                                    type: string
+                                required:
+                                - can_appeal
+                                - status
+                              url:
+                                type: 'null'
+                              shimmed_url:
+                                type: 'null'
+                              variant_info:
+                                type: 'null'
+                required:
+                - paging
+                - collections
+              example:
+                paging:
+                  after: ''
+                collections:
+                - id: '985361370645399'
+                  name: Instances
+                  status_info: null
+                  products:
+                  - availability: IN_STOCK
+                    belongs_to: null
+                    compliance_category: null
+                    compliance_info: null
+                    currency: KZT
+                    description: desc
+                    id: '35942265886726452'
+                    is_hidden: 'FALSE'
+                    is_sanctioned: false
+                    max_available: 99
+                    media:
+                      images:
+                      - id: '1874733970202979'
+                        original_image_url: https://media.ftse3-2.fna.whatsapp.net/v/t45.5328-4/706101139_1874778973436312_7914423908899518838_n.jpg?ccb=1-7&_nc_sid=657aed&_nc_ohc=V03leeC9gAwQ7kNvwH3LLFJ&_nc_oc=AdpZd4hNbJGrwEgsMnPv9iH7rWei298I973eP9twusLCkLVVuUD533eDMkl9w6TfJS8&_nc_zt=23&_nc_ht=media.ftse3-2.fna.whatsapp.net&_nc_gid=KANyyKDXg5fQ7U_tXV867g&_nc_ss=7344e&oh=01_Q5Aa4gHxqWAetVeaORRSXFKTUfYOi6kwq6h99EnbLndD-TYzIA&oe=6A1A2A39
+                        request_image_url: https://media.ftse3-2.fna.whatsapp.net/v/t45.5328-4/706101139_1874778973436312_7914423908899518838_n.jpg?ccb=1-7&_nc_sid=657aed&_nc_ohc=V03leeC9gAwQ7kNvwH3LLFJ&_nc_oc=AdpZd4hNbJGrwEgsMnPv9iH7rWei298I973eP9twusLCkLVVuUD533eDMkl9w6TfJS8&_nc_zt=23&_nc_ht=media.ftse3-2.fna.whatsapp.net&_nc_gid=KANyyKDXg5fQ7U_tXV867g&_nc_ss=7344e&oh=01_Q5Aa4gHxqWAetVeaORRSXFKTUfYOi6kwq6h99EnbLndD-TYzIA&oe=6A1A2A39
+                      videos: []
+                    name: Instance
+                    price: '4900000'
+                    retailer_id: null
+                    sale_price:
+                      end_date: null
+                      price: '4800000'
+                      start_date: null
+                    status: null
+                    status_info:
+                      can_appeal: 'true'
+                      status: NO_REVIEW
+                    url: null
+                    shimmed_url: null
+                    variant_info: null
+          headers: {}
+      security: []
+  /waInstance{idInstance}/getCollection/{apiTokenInstance}:
+    post:
+      summary: Получить коллекцию
+      deprecated: false
+      description: Документация [getCollection](https://green-api.com/docs/api/catalog/GetCollection/)
+      tags:
+      - Green API RU/Каталоги
+      parameters:
+      - name: idInstance
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: apiTokenInstance
+        in: path
+        required: true
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                chatId:
+                  type: string
+                collectionId:
+                  type: string
+              required:
+              - chatId
+              - collectionId
+            example:
+              chatId: 71234567890@c.us
+              collectionId: '985361370645399'
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  paging:
+                    type: object
+                    properties:
+                      after:
+                        type: string
+                    required:
+                    - after
+                  collection:
+                    type: object
+                    properties:
+                      id:
+                        type: string
+                      name:
+                        type: string
+                      status_info:
+                        type: 'null'
+                      products:
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            availability:
+                              type: string
+                            belongs_to:
+                              type: 'null'
+                            compliance_category:
+                              type: 'null'
+                            compliance_info:
+                              type: 'null'
+                            currency:
+                              type: string
+                            description:
+                              type: string
+                            id:
+                              type: string
+                            is_hidden:
+                              type: string
+                            is_sanctioned:
+                              type: boolean
+                            max_available:
+                              type: integer
+                            media:
+                              type: object
+                              properties:
+                                images:
+                                  type: array
+                                  items:
+                                    type: object
+                                    properties:
+                                      id:
+                                        type: string
+                                      original_image_url:
+                                        type: string
+                                      request_image_url:
+                                        type: string
+                                videos:
+                                  type: array
+                                  items: {}
+                              required:
+                              - images
+                              - videos
+                            name:
+                              type: string
+                            price:
+                              type: string
+                            retailer_id:
+                              type: 'null'
+                            sale_price:
+                              type: object
+                              properties:
+                                end_date:
+                                  type: 'null'
+                                price:
+                                  type: string
+                                start_date:
+                                  type: 'null'
+                              required:
+                              - end_date
+                              - price
+                              - start_date
+                            status:
+                              type: 'null'
+                            status_info:
+                              type: object
+                              properties:
+                                can_appeal:
+                                  type: string
+                                status:
+                                  type: string
+                              required:
+                              - can_appeal
+                              - status
+                            url:
+                              type: 'null'
+                            shimmed_url:
+                              type: 'null'
+                            variant_info:
+                              type: 'null'
+                    required:
+                    - id
+                    - name
+                    - status_info
+                    - products
+                required:
+                - paging
+                - collection
+              example:
+                paging:
+                  after: ''
+                collection:
+                  id: '985361370645399'
+                  name: Instances
+                  status_info: null
+                  products:
+                  - availability: IN_STOCK
+                    belongs_to: null
+                    compliance_category: null
+                    compliance_info: null
+                    currency: KZT
+                    description: desc
+                    id: '35942265886726452'
+                    is_hidden: 'FALSE'
+                    is_sanctioned: false
+                    max_available: 99
+                    media:
+                      images:
+                      - id: '1874733970202979'
+                        original_image_url: https://media.ftse3-2.fna.whatsapp.net/v/t45.5328-4/706101139_1874778973436312_7914423908899518838_n.jpg?ccb=1-7&_nc_sid=657aed&_nc_ohc=V03leeC9gAwQ7kNvwH3LLFJ&_nc_oc=AdpZd4hNbJGrwEgsMnPv9iH7rWei298I973eP9twusLCkLVVuUD533eDMkl9w6TfJS8&_nc_zt=23&_nc_ht=media.ftse3-2.fna.whatsapp.net&_nc_gid=KANyyKDXg5fQ7U_tXV867g&_nc_ss=7344e&oh=01_Q5Aa4gHxqWAetVeaORRSXFKTUfYOi6kwq6h99EnbLndD-TYzIA&oe=6A1A2A39
+                        request_image_url: https://media.ftse3-2.fna.whatsapp.net/v/t45.5328-4/706101139_1874778973436312_7914423908899518838_n.jpg?ccb=1-7&_nc_sid=657aed&_nc_ohc=V03leeC9gAwQ7kNvwH3LLFJ&_nc_oc=AdpZd4hNbJGrwEgsMnPv9iH7rWei298I973eP9twusLCkLVVuUD533eDMkl9w6TfJS8&_nc_zt=23&_nc_ht=media.ftse3-2.fna.whatsapp.net&_nc_gid=KANyyKDXg5fQ7U_tXV867g&_nc_ss=7344e&oh=01_Q5Aa4gHxqWAetVeaORRSXFKTUfYOi6kwq6h99EnbLndD-TYzIA&oe=6A1A2A39
+                      videos: []
+                    name: Instance
+                    price: '4900000'
+                    retailer_id: null
+                    sale_price:
+                      end_date: null
+                      price: '4800000'
+                      start_date: null
+                    status: null
+                    status_info:
+                      can_appeal: 'true'
+                      status: NO_REVIEW
+                    url: null
+                    shimmed_url: null
+                    variant_info: null
+          headers: {}
+      security: []
+  /waInstance{idInstance}/createCollection/{apiTokenInstance}:
+    post:
+      summary: Создать коллекцию
+      deprecated: false
+      description: Documentation [createCollection](https://green-api.com/docs/api/catalog/CreateCollection/)
+      tags:
+      - Green API RU/Каталоги
+      parameters:
+      - name: idInstance
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: apiTokenInstance
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: User-Agent
+        in: header
+        description: ''
+        required: true
+        example: GREEN-API_POSTMAN/1.0
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                productIds:
+                  type: array
+                  items:
+                    type: string
+              required:
+              - name
+              - productIds
+            example:
+              name: My collection
+              productIds:
+              - '6453048211460719'
+              - '6453048211460720'
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: string
+                required:
+                - id
+              example:
+                id: '979021551437231'
+          headers: {}
+      security: []
+  /waInstance{idInstance}/deleteCollection/{apiTokenInstance}:
+    post:
+      summary: Удалить коллекцию
+      deprecated: false
+      description: Documentation [deleteCollection](https://green-api.com/docs/api/catalog/DeleteCollection/)
+      tags:
+      - Green API RU/Каталоги
+      parameters:
+      - name: idInstance
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: apiTokenInstance
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: User-Agent
+        in: header
+        description: ''
+        required: true
+        example: GREEN-API_POSTMAN/1.0
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                collectionId:
+                  type: string
+              required:
+              - collectionId
+            example:
+              collectionId: '979021551752146'
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  deleted:
+                    type: boolean
+                  deletedCollectionId:
+                    type: string
+                required:
+                - deleted
+                - deletedCollectionId
+              example:
+                deleted: true
+                deletedCollectionId: '979021551752146'
+          headers: {}
+      security: []
+  /waInstance{idInstance}/editCollection/{apiTokenInstance}:
+    post:
+      summary: Редактировать коллекцию
+      deprecated: false
+      description: Documentation [editCollection](https://green-api.com/docs/api/catalog/EditCollection/)
+      tags:
+      - Green API RU/Каталоги
+      parameters:
+      - name: idInstance
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: apiTokenInstance
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: User-Agent
+        in: header
+        description: ''
+        required: true
+        example: GREEN-API_POSTMAN/1.0
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                collectionId:
+                  type: string
+                name:
+                  type: string
+                productIdsToAdd:
+                  type: array
+                  items:
+                    type: string
+                productIdsToRemove:
+                  type: array
+                  items:
+                    type: string
+              required:
+              - collectionId
+              - name
+              - productIdsToAdd
+              - productIdsToRemove
+            example:
+              collectionId: '979021551752146'
+              name: Renamed collection
+              productIdsToAdd:
+              - '6453048211460721'
+              productIdsToRemove:
+              - '6453048211460719'
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  edited:
+                    type: boolean
+                  newCollectionId:
+                    type: string
+                required:
+                - edited
+                - newCollectionId
+              example:
+                edited: true
+                newCollectionId: '979021551752146'
+          headers: {}
+      security: []
+  /waInstance{idInstance}/moveCollections/{apiTokenInstance}:
+    post:
+      summary: Изменить порядок коллекций
+      deprecated: false
+      description: Documentation [moveCollections](https://green-api.com/docs/api/catalog/MoveCollections/)
+      tags:
+      - Green API RU/Каталоги
+      parameters:
+      - name: idInstance
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: apiTokenInstance
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: User-Agent
+        in: header
+        description: ''
+        required: true
+        example: GREEN-API_POSTMAN/1.0
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                collections:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      collectionId:
+                        type: string
+                      fromIndex:
+                        type: integer
+                      toIndex:
+                        type: integer
+              required:
+              - collections
+            example:
+              collections:
+              - collectionId: '979021551752146'
+                fromIndex: 0
+                toIndex: 2
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  collections:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        collectionId:
+                          type: string
+                        fromIndex:
+                          type: integer
+                        toIndex:
+                          type: integer
+                required:
+                - collections
+              example:
+                collections:
+                - collectionId: '979021551752146'
+                  fromIndex: 0
+                  toIndex: 2
+          headers: {}
+      security: []
+  /waInstance{idInstance}/getStatusStatistic/{apiTokenInstance}:
+    get:
+      summary: Получить статистику статуса
+      deprecated: false
+      description: Документация [GetStatusStatistic](https://green-api.com/docs/api/statuses/GetStatusStatistic/)
+      tags:
+      - Green API RU/Статусы
+      parameters:
+      - name: idInstance
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: apiTokenInstance
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: idMessage
+        in: query
+        description: ''
+        required: true
+        example: '{{id_Message}}'
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              properties: {}
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    participant:
+                      type: string
+                    timestamp:
+                      type: integer
+                    status:
+                      type: string
+                  required:
+                  - participant
+                  - timestamp
+                  - status
+              example:
+              - participant: 11001234567@c.us
+                timestamp: 1587129319
+                status: read
+              - participant: 71234567891@c.us
+                timestamp: 1587129319
+                status: delivered
+          headers: {}
+      security: []
+components:
+  schemas: {}
+  securitySchemes: {}
+security: []
